@@ -774,7 +774,7 @@ self.SVAPP = {CFG, R, EMPTY, KEYS, TODAY, addDays, ymd, render, resets, writeBri
   mode: () => {}};
 if (CFG && CFG.firebase) {
   SVAPP.gate('<section class="panel gate" style="margin-top:20px"><h2 style="justify-content:center">Loading your day<span class="blink">_</span></h2></section>');
-  import('./live.js?v=6').then(m => m.start(self.SVAPP)).catch(e => alertSheet('Could not start: ' + e.message));
+  import('./live.js?v=7').then(m => m.start(self.SVAPP)).catch(e => alertSheet('Could not start: ' + e.message));
 } else {
   loadPreview(); render();
 }

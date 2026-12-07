@@ -1,5 +1,5 @@
 // Offline copy of the app so it opens even without a connection.
-const CACHE = 'stephone-v5';
+const CACHE = 'stephone-v6';
 const SHELL = ['./', './index.html', './app.js', './live.js', './config.js', './manifest.json', './icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

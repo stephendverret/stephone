@@ -17,11 +17,35 @@ export async function start(APP) {
 
   // Google keeps the YouTube/Calendar token about an hour.
   const googleToken = () => { try { const t = JSON.parse(localStorage.getItem('gtok') || 'null'); return t && t.exp > Date.now() ? t.v : null; } catch (e) { return null; } };
-  const signIn = async () => {
-    const res = await A.signInWithPopup(auth, provider);
-    const cred = A.GoogleAuthProvider.credentialFromResult(res);
-    if (cred?.accessToken) localStorage.setItem('gtok', JSON.stringify({ v: cred.accessToken, exp: Date.now() + 55 * 60e3 }));
-    return res.user;
+  // Sign-in uses Google's own sign-in window (Google Identity Services). It runs from this page's
+  // own address, so Safari's privacy protections don't break it the way the firebaseapp.com
+  // hand-off does on iPhone. The Google token it returns also covers YouTube and Calendar.
+  const keepToken = r => localStorage.setItem('gtok', JSON.stringify({ v: r.access_token, exp: Date.now() + ((+r.expires_in || 3600) - 120) * 1000 }));
+  let tokenClient = null, pending = null;
+  (async () => {
+    try {
+      const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${CFG.firebase.apiKey}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ providerId: 'google.com', continueUri: location.origin + location.pathname })
+      }).then(r => r.json());
+      const clientId = new URL(r.authUri).searchParams.get('client_id');
+      await new Promise((ok, no) => { if (window.google?.accounts?.oauth2) return ok(); const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId, scope: ['openid', 'email', 'profile', ...GOOGLE_SCOPES].join(' '),
+        callback: r => { const p = pending; pending = null; if (!p) return; r.error ? p.no(new Error(r.error_description || r.error)) : p.ok(r); },
+        error_callback: e => { const p = pending; pending = null; p && p.no(new Error(e.type === 'popup_closed' ? 'Sign-in window was closed.' : (e.message || e.type))); }
+      });
+    } catch (e) { tokenClient = null; }
+  })();
+  // Must be called straight from a tap so Safari allows the window to open.
+  const signIn = (prompt = 'select_account') => {
+    const webkitOnly = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Edg\//.test(navigator.userAgent);   // Safari, and every browser on iPhone
+    if (!tokenClient || !webkitOnly) {   // Chrome and Edge: Firebase's own window works fine there
+      return A.signInWithPopup(auth, provider).then(res => { const c = A.GoogleAuthProvider.credentialFromResult(res); if (c?.accessToken) keepToken({ access_token: c.accessToken }); return res.user; });
+    }
+    const got = new Promise((ok, no) => { pending = { ok, no }; });
+    tokenClient.requestAccessToken({ prompt });
+    return got.then(async r => { keepToken(r); return (await A.signInWithCredential(auth, A.GoogleAuthProvider.credential(null, r.access_token))).user; });
   };
   const gfetch = url => fetch(url, { headers: { Authorization: 'Bearer ' + googleToken() } }).then(r => r.json());
 
@@ -52,7 +76,7 @@ export async function start(APP) {
     const live = {
       googleToken,
       save: (key, v) => F.setDoc(F.doc(db, 'users', user.uid, 'data', key), { v: v === undefined ? APP.S[key] : v }).catch(e => alertSheet('Could not save: ' + e.message)),
-      connectGoogle: () => signIn().then(() => { loadYouTube(); loadCalendar(); }).catch(e => alertSheet(e.message)),
+      connectGoogle: () => signIn('').then(() => { loadYouTube(); loadCalendar(); }).catch(e => alertSheet(e.message)),
       signOut: () => A.signOut(auth).then(() => location.reload())
     };
     APP.setLive(live);
