@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:36:04.974Z",
+ "updated": "2026-12-07T15:38:11.739Z",
  "items": [
   {
    "source": "Wired",
@@ -28,14 +28,6 @@
   {
    "source": "Wired",
    "kind": "news",
-   "title": "The Best Portable CD Players (2026)",
-   "link": "https://www.wired.com/story/best-portable-cd-player/",
-   "date": "2026-12-07T11:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b134ffd556b0d91ff1b8718/master/pass/The-Best-Portable-CD-Players.jpg"
-  },
-  {
-   "source": "Wired",
-   "kind": "news",
    "title": "ICE Admits It Paused Training That Top Officials Swore Under Oath Was Happening",
    "link": "https://www.wired.com/story/ice-admits-it-paused-training-that-top-officials-swore-under-oath-was-happening/",
    "date": "2026-12-07T11:00:00.000Z",
@@ -48,6 +40,22 @@
    "link": "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang/",
    "date": "2026-12-07T11:00:00.000Z",
    "image": "https://media.wired.com/photos/6b161987351dff3df30c7a21/master/pass/WIRED-jensen-elena-lacey.jpg"
+  },
+  {
+   "source": "Wired",
+   "kind": "news",
+   "title": "The Best Portable CD Players (2026)",
+   "link": "https://www.wired.com/story/best-portable-cd-player/",
+   "date": "2026-12-07T11:00:00.000Z",
+   "image": "https://media.wired.com/photos/6b134ffd556b0d91ff1b8718/master/pass/The-Best-Portable-CD-Players.jpg"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "The Case for Blending Merino",
+   "link": "https://www.carryology.com/liking/the-case-for-blending-merino/",
+   "date": "2026-12-07T10:46:28.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/12/Testing-the-Ibex-Indie-Hoody.jpg"
   },
   {
    "source": "Wired",
@@ -72,6 +80,70 @@
    "link": "https://www.outsideonline.com/outdoor-gear/clothing-apparel/best-heated-gear-gloves-socks-jackets/",
    "date": "2026-12-07T10:08:44.000Z",
    "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/best-heated-gear-skiers-hikers_h.jpg?width=1200"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "27 Best Home Gifts for Homeowners",
+   "link": "https://manofmany.com/tech/gear/home-gifts",
+   "date": "2026-12-07T07:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-home-gifts-for-homeowners-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "21 Best Wine Gifts for Wine Lovers",
+   "link": "https://manofmany.com/culture/drinks/wine-gifts",
+   "date": "2026-12-07T05:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/wine-gifts-feature-v2-1200x900-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "6 Best Premixed Cocktails &#038; RTDs For Summer",
+   "link": "https://manofmany.com/culture/drinks/best-craft-rtds",
+   "date": "2026-12-07T05:24:32.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/6-Best-Premixed-Cocktails-RTDs-For-Summer-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Dyson R2 Nurovi Wash+Dry Review: My Floors Were Dirtier Than I Thought",
+   "link": "https://manofmany.com/tech/appliances-tvs/dyson-r2-nurovi-wash-dry-review",
+   "date": "2026-12-07T05:15:44.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/Dyson-R2-Nurovi-Wash-Dry-robot-vacuum-cleaner-Light-greyVinca-blue-images-8-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Jerry Seinfeld, Steve McQueen Porsche 917K is Back Up for Auction and Could Fetch $25 Million",
+   "link": "https://manofmany.com/auto/cars/jerry-seinfeld-steve-mcqueen-porsche-917k-auction",
+   "date": "2026-12-07T03:48:14.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2025/01/Jerry-Seinfeld-917K-auction-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "35 Best Gifts for Foodies",
+   "link": "https://manofmany.com/culture/food/gifts-for-foodies",
+   "date": "2026-12-07T03:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-gifts-for-foodies-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Nivada Grenchen’s New Chronograph Has a Dial Made From a Real Swedish Meteorite",
+   "link": "https://manofmany.com/watches/nivada-grenchen-chronomaster-meteorite",
+   "date": "2026-12-07T01:46:55.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/Nivada-Grenchen-Chronomaster-100-Years-38-mm-watch-images-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "29 Best Gifts for Teenage Boys",
+   "link": "https://manofmany.com/culture/gifts-for-teenage-boys",
+   "date": "2026-12-07T01:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-gifts-for-teenage-boys-1-600x400.jpg"
   },
   {
    "source": "Outside",
@@ -128,6 +200,46 @@
    "link": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/mount-baldy-winter-trail-closure/",
    "date": "2026-12-04T22:09:20.000Z",
    "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/GettyImages-564190695.jpg?width=1200"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "This 1970 Chevy K5 Blazer Stashes a 400-HP LS V8 Behind a Set of Hubcaps",
+   "link": "https://hiconsumption.com/motors/1970-chevrolet-k5-blazer-ls-mecum-kissimmee/",
+   "date": "2026-12-04T21:42:59.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/1970-Chevrolet-K5-Blazer-0-Hero-B-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Leica Grayed Out Its Famous Red Dot for Daniel Arsham’s Black-and-White Q3 43 Monochrom",
+   "link": "https://hiconsumption.com/tech/leica-q3-43-monochrom-daniel-arsham-edition/",
+   "date": "2026-12-04T21:42:54.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Leica-x-Daniel-Arsham-Q3-43-Monochrom-0-Hero-v2-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Singer Let a French Muralist Hand-Paint This Gorgeous Jasmine in Bloom Porsche 911",
+   "link": "https://hiconsumption.com/motors/singer-porsche-911-jasmine-in-bloom/",
+   "date": "2026-12-04T21:30:24.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Singer-Porsche-911-Jasmine-In-Bloom-0-Hero-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "PDW and Chris Reeve Just Dropped the Umnumzaan EDC Knife of Our Dreams",
+   "link": "https://hiconsumption.com/gear/pdw-spd-crk-umnumzaan-drop-point/",
+   "date": "2026-12-04T21:30:03.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Prometheus-Design-Werx-x-Chris-Reeve-Umnumzaan-Drop-Point-0-Hero-v2-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "CIGA design Gilded a Ming Emperor’s Three Goats Beneath Its First Regulator Tourbillon",
+   "link": "https://hiconsumption.com/watches/ciga-design-year-of-the-goat/",
+   "date": "2026-12-04T21:11:15.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/CIGA-Design-Year-Of-The-Goat-Regulator-Tourbillon-0-Hero-900x600.jpg"
   },
   {
    "source": "GearJunkie",
@@ -194,6 +306,30 @@
    "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2024/05/IMG_5892.jpg?w=700&#038;ssl=1"
   },
   {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Oakley Let Action Bronson Loose on the Eye Jacket Redux for His First Baklava Collection",
+   "link": "https://hiconsumption.com/style/baklava-oakley-everything-in-between-eye-jacket-redux/",
+   "date": "2026-12-04T00:34:16.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Baklava-x-Oakley-Collection-0-Hero-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Longines Carved Its Ski Edition Conquest Chrono Out of Titanium for the First Time",
+   "link": "https://hiconsumption.com/watches/longines-conquest-chrono-ski-edition-2027/",
+   "date": "2026-12-03T23:42:32.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Longines-Conquest-Chrono-Ski-Edition-2027-0-Hero-v2-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Vivobarefoot Built a Dune Desert Boot Fit for Walking Arrakis",
+   "link": "https://hiconsumption.com/style/vivobarefoot-dune-part-three-desert-esc-ii-boot/",
+   "date": "2026-12-03T23:30:09.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Vivobarefoot-x-Dune-Desert-ESC-II-Boot-0-Hero-900x600.jpg"
+  },
+  {
    "source": "GearJunkie",
    "kind": "shop",
    "title": "7 Things I’d Steal From Oprah’s Gear Closet",
@@ -210,6 +346,14 @@
    "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/11/Rugged-20000-01-copy-1.jpg?w=700&#038;ssl=1"
   },
   {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "6 Best Leather Gloves for Men",
+   "link": "https://www.werd.com/best-leather-gloves-for-men/",
+   "date": "2026-12-03T18:33:59.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2022/12/Sullivan-Deerskin-Roper-Lined-Glove.jpg"
+  },
+  {
    "source": "Cool Material",
    "kind": "shop",
    "title": "Stashing 100 Cigars Just Got Easier (and More Handsome)",
@@ -218,12 +362,36 @@
    "image": ""
   },
   {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "9 Best Sling Bags Men Use to Streamline Their Carry",
+   "link": "https://www.werd.com/best-sling-bags-for-men/",
+   "date": "2026-12-03T18:24:13.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2023/12/Patagonia-Ultralight-Black-Hole-Sling.jpg"
+  },
+  {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "8 Best Pop Up Wallets for Men: Easy Access to Your Cards",
+   "link": "https://www.werd.com/best-pop-up-wallets/",
+   "date": "2026-12-03T18:22:34.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2023/12/ekster-pop-up-wallet-2.jpg"
+  },
+  {
    "source": "Field Mag",
    "kind": "shop",
    "title": "It’s Time For Trail Runners to Take The North Face Seriously",
    "link": "https://www.fieldmag.com/articles/the-north-face-trail-running-review",
    "date": "2026-12-03T18:10:00.000Z",
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/4aXMvBx05pIh2LlLgru6OS/6adb008f18b7f8b96419afcab076d68d/tnf-trail-running-feature-aaron-rolph-the-north-face-trail-running-shoe.jpg?w=600"
+  },
+  {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "6 Best Sherpa Lined Jackets for Men: Rugged Warmth",
+   "link": "https://www.werd.com/best-sherpa-lined-jackets/",
+   "date": "2026-12-03T17:01:51.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2024/12/best-sherpa-lined-jackets.jpg"
   },
   {
    "source": "Field Mag",
@@ -240,6 +408,14 @@
    "link": "https://coolmaterial.com/feature/percival-home-alone-menswear-collection/",
    "date": "2026-12-03T13:45:57.000Z",
    "image": ""
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "Scouted: November 2026’s Most Interesting Carry",
+   "link": "https://www.carryology.com/liking/scouted-november-2026s-most-interesting-carry/",
+   "date": "2026-12-02T12:18:52.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/Peak-Design-Wireless-Kickstand-Travel-Battery.jpg"
   },
   {
    "source": "Cool Material",
@@ -290,6 +466,54 @@
    "image": ""
   },
   {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "How Insulated Drinkware Actually Works",
+   "link": "https://www.carryology.com/insights/how-insulated-drinkware-actually-works/",
+   "date": "2026-11-26T10:25:12.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/Original-1904-Thermos-Flask.jpg"
+  },
+  {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "24 Best Cool Tools for Men",
+   "link": "https://www.werd.com/best-tools/",
+   "date": "2026-11-24T18:46:40.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2022/10/cool-tools.jpg"
+  },
+  {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "8 Best Mini Keychain Flashlights: Bright &#038; Practical",
+   "link": "https://www.werd.com/best-keychain-flashlights/",
+   "date": "2026-11-24T18:28:22.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2025/11/OLIGHT-IMINI-2.jpg"
+  },
+  {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "15 Cool Gadgets for Men You Can Buy Right Now",
+   "link": "https://www.werd.com/best-gadgets-for-men/",
+   "date": "2026-11-24T17:37:07.000Z",
+   "image": ""
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "How Four Ukrainian Brands Keep Building Under Fire",
+   "link": "https://www.carryology.com/liking/brands/how-four-ukrainian-brands-keep-building-under-fire/",
+   "date": "2026-11-24T10:19:30.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/ukraine-war-2.png-resized.png"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "The Miracle Metal: How Titanium Got Into Your Pocket",
+   "link": "https://www.carryology.com/liking/the-miracle-metal-how-titanium-got-into-your-pocket/",
+   "date": "2026-11-20T13:29:44.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/A12-flying.jpg"
+  },
+  {
    "source": "Field Mag",
    "kind": "shop",
    "title": "The 16 Best Sling Bags for Everyday Use, Travel, and Adventure",
@@ -306,6 +530,14 @@
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3Swu1huugq7a9Rh96rDZTw/312340bad0f6e8d0d784ba39f24898a6/montbell-feature-bags-archival-footage.jpg?w=600"
   },
   {
+   "source": "Werd",
+   "kind": "shop",
+   "title": "6 Best Fleece Jackets for Men Offer Warmth &#038; Versatility",
+   "link": "https://www.werd.com/best-fleece-jackets/",
+   "date": "2026-11-18T18:36:52.000Z",
+   "image": "https://www.werd.com/wp-content/uploads/2025/12/Cotopaxi-Tempa-Fleece-Hooded-Jacket.jpg"
+  },
+  {
    "source": "Field Mag",
    "kind": "shop",
    "title": "Why Are All the Ultralight Brands Making Freestanding Tents Now?",
@@ -320,9 +552,31 @@
    "link": "https://www.fieldmag.com/articles/best-running-shorts-guide",
    "date": "2026-11-17T12:00:00.000Z",
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3TuctiTiT1yYYAX3zoHSVp/7c923a0a859e22f093d9d6169ada3060/tanner-bowden-running-shorts-group-detail-vert.jpg?w=600"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "Born to Carry &#124; What’s a Load Path?",
+   "link": "https://www.carryology.com/insights/born-to-carry-whats-a-load-path/",
+   "date": "2026-11-04T09:23:15.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/what-is-a-load-path.png"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "Born to Carry &#124; The Biology of Carrying",
+   "link": "https://www.carryology.com/insights/born-to-carry-the-biology-of-carrying/",
+   "date": "2026-11-04T09:18:49.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/11/evolution-of-man-backpacks.png"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "Scouted: October 2026’s Most Interesting Carry",
+   "link": "https://www.carryology.com/liking/scouted-october-2026s-most-interesting-carry/",
+   "date": "2026-11-02T03:25:27.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/10/Mission-Workshop-X-LandSpeeder-Sanction-LS.jpg"
   }
  ],
- "failed": [
-  "Gear Patrol"
- ]
+ "failed": []
 }
