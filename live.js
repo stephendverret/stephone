@@ -64,7 +64,10 @@ export async function start(APP) {
 
   async function loadFeeds() {
     try {
-      const f = await fetch('./feeds.json?d=' + new Date().toISOString().slice(0, 13)).then(r => r.json());
+      const url = location.hostname.endsWith('github.io')
+        ? 'https://raw.githubusercontent.com/stephendverret/stephone/main/feeds.json'   // always the latest morning refresh
+        : './feeds.json';
+      const f = await fetch(url + '?d=' + new Date().toISOString().slice(0, 13)).then(r => r.json());
       R.feed = { items: f.items || [], failed: f.failed || [] };
     } catch (e) { R.feed = { items: [], failed: [] }; }
     render();
