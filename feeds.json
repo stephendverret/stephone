@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:29:08.439Z",
+ "updated": "2026-12-07T15:31:00.897Z",
  "items": [
   {
    "source": "Wired",
@@ -28,18 +28,18 @@
   {
    "source": "Wired",
    "kind": "news",
-   "title": "The Best Portable CD Players (2026)",
-   "link": "https://www.wired.com/story/best-portable-cd-player/",
-   "date": "2026-12-07T11:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b134ffd556b0d91ff1b8718/master/pass/The-Best-Portable-CD-Players.jpg"
-  },
-  {
-   "source": "Wired",
-   "kind": "news",
    "title": "ICE Admits It Paused Training That Top Officials Swore Under Oath Was Happening",
    "link": "https://www.wired.com/story/ice-admits-it-paused-training-that-top-officials-swore-under-oath-was-happening/",
    "date": "2026-12-07T11:00:00.000Z",
    "image": "https://media.wired.com/photos/6b13267780b8f5bc425d675a/master/pass/GettyImages-2243659898.jpg"
+  },
+  {
+   "source": "Wired",
+   "kind": "news",
+   "title": "The Best Portable CD Players (2026)",
+   "link": "https://www.wired.com/story/best-portable-cd-player/",
+   "date": "2026-12-07T11:00:00.000Z",
+   "image": "https://media.wired.com/photos/6b134ffd556b0d91ff1b8718/master/pass/The-Best-Portable-CD-Players.jpg"
   },
   {
    "source": "Wired",
@@ -128,11 +128,201 @@
    "link": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/mount-baldy-winter-trail-closure/",
    "date": "2026-12-04T22:09:20.000Z",
    "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/GettyImages-564190695.jpg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "Loowit Lift G1 Hitch-Mounted Motorcycle Lift: Hauling Dirt Bikes, Almost Perfected",
+   "link": "https://gearjunkie.com/motors/loowit-lift-g1-hitch-mounted-motorcycle-lift-review",
+   "date": "2026-12-04T21:01:10.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/The-Loowit-Lift-Electro-Hydraulic-Motorcycle-Hitch-Carrier.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "&#8216;Dune’ Desert Shoes, RC Bird Bot, Climbing Watch Carabiner, and More Emerging Gear",
+   "link": "https://gearjunkie.com/emerging-gear/emerging-gear-11-02-2026",
+   "date": "2026-12-04T18:47:58.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/dune-shoes.webp?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "Forced to Choose: Will Double-Booked Trade Shows Splinter Outdoor Industry, Or Bring Unity?",
+   "link": "https://gearjunkie.com/outdoor/outdoor-retailer-switchback-dates-denver",
+   "date": "2026-12-04T18:41:07.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2024/06/OR-sign.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "JURA’s New Coffee Machine Is Overqualified for Your Countertop",
+   "link": "https://coolmaterial.com/partner/jura-z10-gen-2-review/",
+   "date": "2026-12-04T04:59:11.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "The Luxury Lover’s Guide to Puerto Vallarta",
+   "link": "https://coolmaterial.com/partner/luxury-guide-puerto-vallarta/",
+   "date": "2026-12-04T04:58:19.000Z",
+   "image": ""
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "The Best Backpacking Tents of 2026",
+   "link": "https://gearjunkie.com/outdoor/backpacking/best-backpacking-tents",
+   "date": "2026-12-04T00:56:24.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2022/11/DSC06461-e1669075092306.jpeg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "The Best Backpacking Backpacks of 2026",
+   "link": "https://gearjunkie.com/packs/best-backpacking-backpack",
+   "date": "2026-12-04T00:48:20.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2022/05/DSC1896-1.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "The Best Portable Power Stations of 2026",
+   "link": "https://gearjunkie.com/technology/best-portable-power-stations",
+   "date": "2026-12-04T00:40:30.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2024/05/IMG_5892.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "7 Things I’d Steal From Oprah’s Gear Closet",
+   "link": "https://gearjunkie.com/apparel/7-things-id-steal-from-oprahs-gear-closet",
+   "date": "2026-12-03T23:13:19.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/10/the-north-face-summit-nuptse.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "How INIU’s Power Banks Keep Electronics Running Through Rain, Cold, Errant Drops, and Days Off-Grid",
+   "link": "https://gearjunkie.com/technology/portable-power/iniu-power-banks",
+   "date": "2026-12-03T22:36:34.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/11/Rugged-20000-01-copy-1.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "Stashing 100 Cigars Just Got Easier (and More Handsome)",
+   "link": "https://coolmaterial.com/feature/boveda-100-cigar-humidor/",
+   "date": "2026-12-03T18:29:50.000Z",
+   "image": ""
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "It’s Time For Trail Runners to Take The North Face Seriously",
+   "link": "https://www.fieldmag.com/articles/the-north-face-trail-running-review",
+   "date": "2026-12-03T18:10:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/4aXMvBx05pIh2LlLgru6OS/6adb008f18b7f8b96419afcab076d68d/tnf-trail-running-feature-aaron-rolph-the-north-face-trail-running-shoe.jpg?w=600"
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "For Running Apparel Brand Pruzan, Femininity and Sport Aren’t Opposing Forces",
+   "link": "https://www.fieldmag.com/articles/pruzan-womens-running-brand-profile",
+   "date": "2026-12-03T16:11:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3LJt6YGszxK18RcRFYXuWW/0356f6ee9c529d53678c2178375eb10e/pruzan-feature-apparel-try-on-lifestyle.jpg?w=600"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "Ya (Well-Dressed) Filthy Animal",
+   "link": "https://coolmaterial.com/feature/percival-home-alone-menswear-collection/",
+   "date": "2026-12-03T13:45:57.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "If You Always Get Stuck Planning the Golf Trip, You Need to Know About Birdie Houses",
+   "link": "https://coolmaterial.com/lifestyle/golf/birdie-houses-golf-vacation-rentals/",
+   "date": "2026-12-01T16:59:54.000Z",
+   "image": ""
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "Testing HOKA x 66ºNorth's First Footwear Collaboration on a Tour of Iceland",
+   "link": "https://www.fieldmag.com/articles/hoka-x-66north-collaboration",
+   "date": "2026-12-01T02:00:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2K0qHW10ExDDwFvtgjcXhp/7720128e89a17d1f1c972a7c6800da65/hoka-x-66-north-collab-glacier-blue.jpg?w=600"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "In Defense of Practical Footwear: How to Shop Skechers’ Holiday Sale",
+   "link": "https://coolmaterial.com/what-were-buying/skechers-black-friday-sale-2026/",
+   "date": "2026-11-30T18:50:50.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "One Last Chance to Buy the Good Stuff for Less",
+   "link": "https://coolmaterial.com/feature/cyber-monday-deals-2026/",
+   "date": "2026-11-30T18:27:33.000Z",
+   "image": ""
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "13 Gift Ideas for Winter Hikers Logging Miles through Cold, Wind, and Snow",
+   "link": "https://www.fieldmag.com/articles/winter-hiking-gift-ideas",
+   "date": "2026-11-30T18:11:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2f1Pd7FSxg311qdGfTNLCo/362f73797f479e237d4dbcc08f99443b/winter-hiking-gifts-hero.jpg?w=600"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "The Right Watch for the Right Person",
+   "link": "https://coolmaterial.com/partner/bulova-watches-gift-guide-2026/",
+   "date": "2026-11-30T18:05:53.000Z",
+   "image": ""
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "The 16 Best Sling Bags for Everyday Use, Travel, and Adventure",
+   "link": "https://www.fieldmag.com/articles/best-sling-bags",
+   "date": "2026-11-19T16:45:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/orAg1100v1fk6nXiJsTE8/5e345305abb517ea26e152ec8a5e20d3/db-Weigh-Lighter-Sling-10L-model.jpg?w=600"
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "How Montbell Became Japan's Most Beloved Outdoor Brand",
+   "link": "https://www.fieldmag.com/articles/complete-history-of-montbell-japan",
+   "date": "2026-11-19T15:00:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3Swu1huugq7a9Rh96rDZTw/312340bad0f6e8d0d784ba39f24898a6/montbell-feature-bags-archival-footage.jpg?w=600"
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "Why Are All the Ultralight Brands Making Freestanding Tents Now?",
+   "link": "https://www.fieldmag.com/articles/ultralight-trekking-pole-vs-freestanding-tent",
+   "date": "2026-11-17T15:00:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2kAAEmP4DP5xyxNuFphgH4/0188ff88644f8ea5109646ce61aa7393/HMG-Crosspeak-2-Tent-Review-FM3.jpg?w=600"
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "The Best Shorts for Year Round Runners, Tested and Reviewed",
+   "link": "https://www.fieldmag.com/articles/best-running-shorts-guide",
+   "date": "2026-11-17T12:00:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3TuctiTiT1yYYAX3zoHSVp/7c923a0a859e22f093d9d6169ada3060/tanner-bowden-running-shorts-group-detail-vert.jpg?w=600"
   }
  ],
  "failed": [
-  "Uncrate",
-  "Huckberry",
   "Gear Patrol"
  ]
 }
