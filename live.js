@@ -103,8 +103,15 @@ export async function start(APP) {
     const from = new Date(); from.setHours(0, 0, 0, 0);
     const to = new Date(from); to.setDate(to.getDate() + 15);
     try {
-      const r = await gfetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=100&timeMin=${from.toISOString()}&timeMax=${to.toISOString()}`);
-      R.events = (r.items || []).map(e => ({ title: e.summary || '(busy)', start: e.start.dateTime || e.start.date + 'T00:00:00', where: e.location || '' }));
+      // Every calendar you have checked in Google Calendar, including subscribed iCloud calendars.
+      const list = await gfetch('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader');
+      const cals = (list.items || []).filter(c => c.selected !== false && !/#holiday|#contacts|#weather/.test(c.id)).map(c => c.id);
+      const results = await Promise.all((cals.length ? cals : ['primary']).map(id =>
+        gfetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events?singleEvents=true&orderBy=startTime&maxResults=100&timeMin=${from.toISOString()}&timeMax=${to.toISOString()}`).catch(() => ({}))));
+      const seen = new Set();
+      R.events = results.flatMap(r => r.items || []).map(e => ({ title: e.summary || '(busy)', start: e.start.dateTime || e.start.date + 'T00:00:00', where: e.location || '' }))
+        .filter(e => { const k = e.title + e.start; if (seen.has(k)) return false; seen.add(k); return true; })
+        .sort((a, b) => a.start.localeCompare(b.start));
       render();
     } catch (e) {}
   }
@@ -119,6 +126,11 @@ export async function start(APP) {
         let wk = x.workouts; if (typeof wk === 'string') wk = wk.split(/\n|,/).map(t => t.trim()).filter(Boolean).map(t => ({ type: t }));
         return { date: d.id, steps: num(x.steps), sleep: num(x.sleep), active: num(x.active), rhr: num(x.rhr), workouts: Array.isArray(wk) ? wk : [] };
       }).sort((a, b) => a.date.localeCompare(b.date));
+      // Reminders and recently played music come from the most recent Shortcut run (today or yesterday).
+      const latest = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(d => d.id >= addDays(-1)).sort((a, b) => b.id.localeCompare(a.id))[0];
+      const list = v => (Array.isArray(v) ? v : String(v || '').split(/\n|;/)).map(t => String(t).trim()).filter(Boolean);
+      R.reminders = latest ? list(latest.reminders) : [];
+      R.recentMusic = latest ? [...new Set(list(latest.music))] : [];
       APP.syncWorkoutsFromHealth();
       render();
     } catch (e) {}

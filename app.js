@@ -31,7 +31,14 @@ const SAMPLE = {
   journal: {[addDays(-1)]:'Good day at work.', [addDays(-2)]:'Finished sanding the cedar. Platform is looking right.', [addDays(-4)]:'Grateful for a slow morning with the dog.'},
   countdowns: [{id:'d1', name:'Van shopping', date:addDays(40)}, {id:'d2', name:'New Year\'s camp trip', date:addDays(25)}, {id:'d3', name:'Big handoff', date:addDays(55)}],
   accounts: [{id:'a1', name:'Checking', bal:4820}, {id:'a2', name:'Savings', bal:12650}, {id:'a3', name:'Credit card', bal:-1240}],
-  bills: [{id:'b1', name:'Phone', amt:85, due:addDays(3)}, {id:'b2', name:'Car insurance', amt:142, due:addDays(9)}, {id:'b3', name:'Storage unit', amt:110, due:addDays(16)}],
+  bills: [{id:'b1', name:'Phone', amt:85, due:addDays(3), every:'monthly'}, {id:'b2', name:'Car insurance', amt:142, due:addDays(9), every:'monthly'}, {id:'b3', name:'Storage unit', amt:110, due:addDays(16), every:'monthly'}],
+  subs: [{id:'q1', name:'Music streaming', amt:10.99, cycle:'monthly', renews:addDays(12)}, {id:'q2', name:'Cloud storage', amt:2.99, cycle:'monthly', renews:addDays(4)}, {id:'q3', name:'Video streaming', amt:139, cycle:'yearly', renews:addDays(80)}],
+  habits: [{id:'h1', name:'Drink water', log:{[addDays(-1)]:1, [addDays(-2)]:1, [addDays(-3)]:1}}, {id:'h2', name:'10 minutes outside', log:{[addDays(-1)]:1}}, {id:'h3', name:'Read', log:{}}],
+  checkins: Object.fromEntries(Array.from({length:13}, (_, i) => [addDays(i-13), {energy:[3,4,3,2,4,5,3,4,3,4,4,2,3][i], mood:[4,4,3,3,4,5,4,4,3,5,4,3,4][i]}])),
+  mealplan: {Mon:'Chicken and rice bowls', Tue:'Tacos', Wed:'Red beans and rice', Thu:'Leftovers', Fri:'Out', Sat:'Grill night', Sun:'Gumbo'},
+  groceries: ['Chicken thighs','Rice','Tortillas','Red beans','Onions','Bell peppers','Celery','Andouille'].map((t,i) => ({id:'gr'+i, t, done:i<2})),
+  vans: [{id:'vn1', name:'2019 Transit 350 AWD high roof', price:38500, miles:61000, url:'', notes:'Clean, dealer'}, {id:'vn2', name:'2017 Sprinter 2500 4x4 high roof', price:44900, miles:88000, url:'', notes:'Needs tires'}],
+  dog: [{id:'dg1', date:addDays(-20), type:'Vet', text:'Checkup, all good'}, {id:'dg2', date:addDays(-5), type:'Meds', text:'Flea and tick dose'}],
   budget: [{id:'g1', cat:'Groceries', limit:500, spent:312}, {id:'g2', cat:'Eating out', limit:250, spent:268}, {id:'g3', cat:'Gas', limit:200, spent:96}, {id:'g4', cat:'Gear and camping', limit:150, spent:40}],
   goals: [{id:'o1', name:'Van fund', target:15000, saved:6200, by:addDays(45)}, {id:'o2', name:'Emergency cushion', target:10000, saved:7400, by:addDays(180)}],
   income: [{id:'i1', source:'Client invoice', amt:1500, date:addDays(-6)}, {id:'i2', source:'Consulting session', amt:400, date:addDays(-14)}],
@@ -71,7 +78,7 @@ const SAMPLE_R = {
   videos: [{title:'Overland rig walkaround', channel:'Your subscriptions', link:'#'}, {title:'Small trailer camper build, part 4', channel:'Your subscriptions', link:'#'}, {title:'Restaurant P&L basics', channel:'Your subscriptions', link:'#'}],
   weather: {temp:58, hi:64, lo:47, text:'Partly cloudy', place:'Sample location', sunrise:at(0,6,52), sunset:at(0,17,14)}
 };
-const EMPTY = {routine:[], streak:{count:0, last:''}, journal:{}, countdowns:[], accounts:[], bills:[], budget:[], goals:[], income:[], nw:[], workouts:SAMPLE.workouts.map(w => ({...w, plan:'', done:false})), meals:[], targets:{cal:0, protein:0}, shifts:[], projects:[], assets:[], maint:[], watch:[], packs:[], music:[], settings:{}};
+const EMPTY = {routine:[], streak:{count:0, last:''}, journal:{}, countdowns:[], accounts:[], bills:[], budget:[], goals:[], income:[], nw:[], workouts:SAMPLE.workouts.map(w => ({...w, plan:'', done:false})), meals:[], targets:{cal:0, protein:0}, shifts:[], projects:[], assets:[], maint:[], watch:[], packs:[], music:[], subs:[], habits:[], checkins:{}, mealplan:{}, groceries:[], vans:[], dog:[], settings:{}};
 const KEYS = Object.keys(EMPTY);
 
 let S = {};
@@ -90,6 +97,9 @@ function save(key){
 }
 
 /* ================= derived numbers ================= */
+const money2 = n => '$' + (+n || 0).toFixed(2);
+const subsMonthly = () => S.subs.reduce((a, x) => a + (+x.amt||0) * ({monthly:1, yearly:1/12, weekly:52/12})[x.cycle||'monthly'], 0);
+function rollDate(d, every){ const x = parseDay(d); if (every === 'weekly') x.setDate(x.getDate()+7); else if (every === 'yearly') x.setFullYear(x.getFullYear()+1); else x.setMonth(x.getMonth()+1); return ymd(x); }
 const accts = () => R.bank ? R.bank.accounts : S.accounts;
 const netWorth = () => accts().reduce((a,b) => a + (+b.bal||0), 0) + S.assets.reduce((a,b) => a + (+b.value||0), 0);
 const cashOnHand = () => accts().filter(a => a.bal > 0).reduce((a,b) => a + b.bal, 0);
@@ -124,7 +134,12 @@ const FORMS = {
   routine: ['Add a routine step', [['t','Step'],['url','Link or video (optional)','url']]],
   countdowns: ['Add a countdown', [['name','What you\'re counting down to'],['date','Date','date']]],
   accounts: ['Add an account', [['name','Account'],['bal','Balance (negative for debt)','number']]],
-  bills: ['Add a bill', [['name','Bill'],['amt','Amount','number'],['due','Due date','date']]],
+  bills: ['Add a bill', [['name','Bill'],['amt','Amount','number'],['due','Next due date','date'],['every','Repeats','select:monthly|weekly|yearly|once']]],
+  subs: ['Add a subscription', [['name','Subscription'],['amt','Price','number'],['cycle','Billed','select:monthly|yearly|weekly'],['renews','Next renewal','date']]],
+  habits: ['Add a habit', [['name','Habit']]],
+  vans: ['Add a van listing', [['name','Year, make, model'],['price','Price','number'],['miles','Miles','number'],['url','Listing link','url'],['notes','Notes']]],
+  dog: ['Add to the dog log', [['type','Type','select:Vet|Meds|Food|Grooming|Note'],['text','What happened'],['date','Date','date']]],
+  grocery: ['Add groceries', [['t','Items, separated by commas']]],
   budget: ['Add a budget category', [['cat','Category'],['limit','Monthly limit','number'],['spent','Spent so far','number']]],
   goals: ['Add a savings goal', [['name','Goal'],['target','Target amount','number'],['saved','Saved so far','number'],['by','Target date','date']]],
   income: ['Log income', [['source','From'],['amt','Amount','number'],['date','Date','date']]],
@@ -146,12 +161,16 @@ const FORMS = {
 };
 function openForm(key, onSave, cur = {}){
   const [title, fields] = FORMS[key];
-  sheet(`<h2>${esc(title)}</h2>` + fields.map(([n,l,t], i) => `<label>${esc(l)}<input name="${n}" type="${t||'text'}" ${t==='number'?'step="any" inputmode="decimal"':''} value="${esc(cur[n] ?? (t==='date'?TODAY:''))}" ${i===0?'required':''}></label>`).join('') +
+  sheet(`<h2>${esc(title)}</h2>` + fields.map(([n,l,t], i) => String(t).startsWith('select:')
+      ? `<label>${esc(l)}<select name="${n}">${t.slice(7).split('|').map(o => `<option ${cur[n]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`
+      : `<label>${esc(l)}<input name="${n}" type="${t||'text'}" ${t==='number'?'step="any" inputmode="decimal"':''} value="${esc(cur[n] ?? (t==='date'?TODAY:''))}" ${i===0?'required':''}></label>`).join('') +
     `<div style="display:flex;gap:10px"><button class="btn" style="flex:1">Save</button><button type="button" class="btn alt" data-close>Cancel</button></div>`,
     f => { const o = {}; new FormData(f).forEach((v,k) => o[k] = fields.find(x => x[0]===k)[2]==='number' ? +v : v); onSave(o); closeSheet(); render(); });
 }
 function addTo(key){
   if (key === 'targets') return openForm('targets', o => { S.targets = o; save('targets'); }, S.targets);
+  if (key === 'grocery') return openForm('grocery', o => { String(o.t||'').split(',').map(x => x.trim()).filter(Boolean).forEach(t => S.groceries.push({id:uid(), t, done:false})); save('groceries'); });
+  if (key === 'habits') return openForm('habits', o => { S.habits.push({id:uid(), name:o.name, log:{}}); save('habits'); });
   openForm(key, o => {
     if (key === 'meals') o.date = TODAY;
     if (key === 'projects') Object.assign(o, {tasks:[], costs:[], photos:[]});
@@ -222,7 +241,8 @@ function timeline(days){
       ...S.shifts.filter(s => s.date === d).map(s => ({k:s.start, t:hm24(s.start), what:s.where, sub:`until ${hm24(s.end)}`, c:'shift', id:s.id, del:'shifts'})),
       ...R.events.filter(e => evDay(e) === d).map(e => { const x = new Date(e.start); return {k:x.toTimeString().slice(0,5), t:hm(x), what:e.title, sub:e.where||'calendar', c:'cal'}; }),
       ...S.bills.filter(b => b.due === d || (d === TODAY && b.due < TODAY)).map(b => ({k:'00:00', t:'due', what:`${b.name} · ${money(b.amt)}`, sub:b.due < TODAY ? 'past due' : 'bill', c:'due'})),
-      ...S.maint.filter(m => m.due === d || (d === TODAY && m.due < TODAY)).map(m => ({k:'00:01', t:'due', what:m.t, sub:'maintenance', c:'due', mid:m.id}))
+      ...S.maint.filter(m => m.due === d || (d === TODAY && m.due < TODAY)).map(m => ({k:'00:01', t:'due', what:m.t, sub:'maintenance', c:'due', mid:m.id})),
+      ...(d === TODAY ? (R.reminders || []).map(r => ({k:'00:02', t:'to do', what:r, sub:'reminder', c:'cal'})) : [])
     ].sort((a,b) => a.k.localeCompare(b.k));
     if (!items.length && days.length > 2) continue;
     rows.push(`<li class="day">${dayLabel(d)}</li>`);
@@ -265,6 +285,10 @@ function localBrief(){
   const g = S.goals.find(x => x.saved < x.target);
   if (g) out.push(`${g.name} needs ${money((g.target - g.saved) / Math.max(1, daysUntil(g.by) / 7))} a week to hit ${nice(g.by)}.`);
   S.maint.filter(m => daysUntil(m.due) <= 3).forEach(m => out.push(`Maintenance: ${m.t}.`));
+  S.subs.filter(x => x.renews && daysUntil(x.renews) >= 0 && daysUntil(x.renews) <= 3).forEach(x => out.push(`${x.name} renews ${daysUntil(x.renews) === 0 ? 'today' : 'in ' + daysUntil(x.renews) + ' days'} (${money2(x.amt)}).`));
+  const dinner = S.mealplan?.[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][weekIdx()]];
+  if (dinner) out.push(`Dinner plan: ${dinner}.`);
+  const todo = (R.reminders || []).length; if (todo) out.push(`${todo} reminder${todo===1?'':'s'} open.`);
   S.watch.filter(x => x.price && x.target && x.price <= x.target).forEach(x => out.push(`${x.name} is at ${money(x.price)}, under your target.`));
   const cd = S.countdowns.filter(c => c.date >= TODAY).sort((a,b) => a.date.localeCompare(b.date))[0];
   if (cd && daysUntil(cd.date) <= 14) out.push(`${daysUntil(cd.date)} days until ${cd.name}.`);
@@ -293,6 +317,15 @@ function routinePanel(){
     <ul class="list" style="margin-top:8px">${S.routine.map(r => `<li><input type="checkbox" class="chk" data-tog="routine" data-id="${r.id}" ${r.done?'checked':''} aria-label="${esc(r.t)}">
       <span class="grow ${r.done?'done':''}">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</span>${del('routine', r.id)}</li>`).join('') || '<li class="mut">Add the steps of your ideal morning.</li>'}</ul></section>`;
 }
+function habitStreak(h){ let n = 0, d = h.log?.[TODAY] ? 0 : 1; while (h.log?.[addDays(-d)]) { n++; d++; } return n + (h.log?.[TODAY] ? 1 : 0); }
+function habitsPanel(){
+  const last7 = Array.from({length:7}, (_, i) => addDays(i-6));
+  return `<section class="panel">${ph('Habits','habits','Habit')}
+    <ul class="list">${S.habits.map(h => `<li><input type="checkbox" class="chk" data-habit="${h.id}" ${h.log?.[TODAY]?'checked':''} aria-label="${esc(h.name)} today">
+      <span class="grow">${esc(h.name)}<br><span class="mut" style="font-family:VT323,monospace;font-size:18px;letter-spacing:2px">${last7.map(d => h.log?.[d] ? '■' : '□').join('')}</span></span>
+      <span class="tag">${habitStreak(h)}d</span>${del('habits', h.id)}</li>`).join('') || '<li class="mut">Add habits to build: water, reading, time outside…</li>'}</ul>
+    <p class="note">Squares show the last 7 days; the tag is your current streak.</p></section>`;
+}
 function journalPanel(){
   const past = Object.entries(S.journal||{}).filter(([d]) => d < TODAY).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 3);
   return `<section class="panel"><h2>Journal</h2>
@@ -304,6 +337,7 @@ function today(){
   const sources = [...new Set(R.feed.items.map(i => i.source))];
   const lead = items[0], rest = items.slice(1, 13);
   const media = [
+    ...(R.recentMusic || []).slice(0, 8).map(it => `<div class="media sq"><div class="art">♫</div><div class="cap"><span class="k">Recently played</span><b>${esc(it)}</b></div></div>`),
     ...S.music.map(it => `<div class="media sq"><div class="art">♪</div><div class="cap"><span class="k">Apple Music</span><b>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</b>${del('music', it.id)}</div></div>`),
     ...R.videos.map(v => `<a class="media" href="${esc(v.link)}" target="_blank" rel="noopener"><div class="art" ${v.thumb?`style="background-image:url('${esc(v.thumb)}')"`:''}>${v.thumb?'':'▶ video'}</div><div class="cap"><span class="k">YouTube</span><b>${esc(v.title)}</b><span class="mut">${esc(v.channel)}</span></div></a>`)];
   const cds = [...S.countdowns].filter(c => c.date >= TODAY).sort((a,b) => a.date.localeCompare(b.date));
@@ -311,7 +345,7 @@ function today(){
   ${briefPanel()}
   <div class="cols wideleft">
     <div>${sec('Your day')}${timeline([TODAY, addDays(1)])}</div>
-    <div>${sec('Morning')}<div class="cols" style="grid-template-columns:1fr">${routinePanel()}${journalPanel()}</div></div>
+    <div>${sec('Morning')}<div class="cols" style="grid-template-columns:1fr">${routinePanel()}${habitsPanel()}${journalPanel()}</div></div>
   </div>
   ${sec('Counting down','countdowns','Countdown')}
   <div class="cds">${cds.map(c => `<div class="cd"><b>${daysUntil(c.date)}</b><span>days to ${esc(c.name)}</span><br><span class="mut" style="color:#c9d6b8">${nice(c.date)}</span>${del('countdowns', c.id)}</div>`).join('') || '<p class="mut">Add the dates you\'re looking forward to.</p>'}</div>
@@ -344,8 +378,11 @@ function moneyView(){
       <ul class="list">${accts().map(a => `<li><span class="grow">${esc(a.name)}${a.mask?` <span class="mut">····${esc(a.mask)}</span>`:''}</span><button class="num" style="background:none;border:0;cursor:pointer" data-abal="${a.id}" title="Update balance">${money(a.bal)}</button>${del('accounts', a.id)}</li>`).join('') || '<li class="mut">No accounts yet.</li>'}</ul>
       <p class="note">Update balances when you check your bank; net worth and the chart follow.</p></section>
     <section class="panel">${ph('Bills','bills','Bill')}
-      <ul class="list">${upcoming.map(b => { const n = daysUntil(b.due); return `<li><span class="grow">${esc(b.name)}<br><span class="mut">${nice(b.due)}</span></span><span class="tag ${n<=3?'hot':''}">${n<0?'past due':n===0?'today':n+'d'}</span><span class="num">${money(b.amt)}</span>${del('bills', b.id)}</li>`; }).join('') || '<li class="mut">No bills added.</li>'}</ul>
-      <p class="note">${money(due30)} due in the next 30 days.</p></section>
+      <ul class="list">${upcoming.map(b => { const n = daysUntil(b.due); return `<li><span class="grow">${esc(b.name)}<br><span class="mut">${nice(b.due)}${b.every && b.every !== 'once' ? ' · ' + esc(b.every) : ''}</span></span><span class="tag ${n<=3?'hot':''}">${n<0?'past due':n===0?'today':n+'d'}</span><span class="num">${money(b.amt)}</span><button class="add" data-paid="${b.id}" title="Mark paid">Paid</button>${del('bills', b.id)}</li>`; }).join('') || '<li class="mut">No bills added.</li>'}</ul>
+      <p class="note">${money(due30)} due in the next 30 days. Tap Paid and repeating bills roll to their next date.</p></section>
+    <section class="panel">${ph('Subscriptions','subs','Sub')}
+      <ul class="list">${[...S.subs].sort((a,b) => (a.renews||'').localeCompare(b.renews||'')).map(x => `<li><span class="grow">${esc(x.name)}<br><span class="mut">${esc(x.cycle)}${x.renews ? ' · renews ' + nice(x.renews) : ''}</span></span><span class="num">${money2(x.amt)}</span>${del('subs', x.id)}</li>`).join('') || '<li class="mut">Streaming, apps, memberships…</li>'}</ul>
+      <p class="note">${money2(subsMonthly())} a month · ${money(subsMonthly()*12)} a year</p></section>
     <section class="panel">${ph('Income','income','Log')}
       <ul class="list">${[...S.income].sort((a,b) => b.date.localeCompare(a.date)).slice(0,5).map(i => `<li><span class="grow">${esc(i.source)}<br><span class="mut">${nice(i.date)}</span></span><span class="num">${money(i.amt)}</span>${del('income', i.id)}</li>`).join('') || '<li class="mut">Log your income.</li>'}</ul>
       <p class="note">${money(inc30)} in the last 30 days.</p>${sample()}</section>
@@ -355,6 +392,7 @@ function moneyView(){
           <span class="mut">${left ? `${money(left/wks)} a week to hit ${nice(g.by)}` : 'Reached!'}</span></span><button class="add" data-goal="${g.id}">+ $</button>${del('goals', g.id)}</li>`; }).join('') || '<li class="mut">Set a goal, like the van fund.</li>'}</ul></section>
   </div>
   ${sec('Monthly budget','budget','Category')}
+  <div class="mini" style="margin:-4px 0 10px"><label class="btn alt" style="display:inline-grid;place-items:center">Import bank CSV<input type="file" accept=".csv,text/csv" data-csv hidden></label><span class="mut" style="align-self:center">Download this month's transactions from your bank's website and drop the file here.</span></div>
   <ul class="list">${S.budget.map(g => { const s = spentOf(g), p = g.limit ? s / g.limit : 0;
     return `<li><span class="grow"><span style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g.cat)}</b><span class="mut">${money(s)} of ${money(g.limit)}</span></span>${meter(p, p > 1)}</span>${del('budget', g.id)}</li>`; }).join('') || '<li class="mut">Set a few categories to keep an eye on.</li>'}</ul>
   ${R.bank?.top?.length ? `<p class="note">Bank spending this month: ${R.bank.top.map(t => `${esc(t.cat)} ${money(t.amt)}`).join(' · ')}</p>` : ''}`;
@@ -366,6 +404,7 @@ function health(){
   const cal = meals.reduce((a,b) => a + (+b.cal||0), 0), pro = meals.reduce((a,b) => a + (+b.protein||0), 0);
   const h = R.health, maxSteps = Math.max(10000, ...h.map(d => d.steps||0));
   return `
+  ${checkinPanel()}
   <section class="panel"><h2>Steps, last 14 days</h2>
     ${h.length ? `<div class="bars" role="img" aria-label="Daily steps for the last 14 days">${h.map(d => `<i class="${d.date===TODAY?'now':''}" style="height:${(d.steps||0)/maxSteps*100}%" title="${nice(d.date)}: ${(d.steps||0).toLocaleString()} steps"></i>`).join('')}</div>
       <div class="axis"><span>${nice(h[0].date)}</span><span>${nice(h[h.length-1].date)}</span></div>
@@ -381,7 +420,27 @@ function health(){
       <ul class="list">${S.workouts.map((w,i) => `<li><input type="checkbox" class="chk" data-tog="workouts" data-id="${w.id}" ${w.done?'checked':''} aria-label="${w.day}">
         <span style="width:42px;font-family:Silkscreen;font-size:13px;${i===weekIdx()?'color:var(--orange)':''}">${w.day}</span><input class="grow" data-plan="${w.id}" value="${esc(w.plan)}" placeholder="Plan…" style="border:0;border-bottom:1px dashed var(--mut);background:none;font-size:16px;padding:6px 0"></li>`).join('')}</ul>
       <p class="note">Apple Watch workouts check off automatically. Resets each Monday.</p></section>
+    <section class="panel"><h2>Meal plan</h2>
+      <ul class="list">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i) => `<li><span style="width:42px;font-family:Silkscreen;font-size:13px;${i===weekIdx()?'color:var(--orange)':''}">${d}</span><input class="grow" data-mplan="${d}" value="${esc(S.mealplan?.[d]||'')}" placeholder="Dinner…" style="border:0;border-bottom:1px dashed var(--mut);background:none;font-size:16px;padding:6px 0"></li>`).join('')}</ul>
+      <p class="note">Paste a recipe link or just a name.</p></section>
+    <section class="panel">${ph('Grocery list','grocery','Items')}
+      <ul class="list">${S.groceries.map(g => `<li><input type="checkbox" class="chk" data-gro="${g.id}" ${g.done?'checked':''} aria-label="${esc(g.t)}"><span class="grow ${g.done?'done':''}">${esc(g.t)}</span>${del('groceries', g.id)}</li>`).join('') || '<li class="mut">Add what you need.</li>'}</ul>
+      ${S.groceries.some(g => g.done) ? '<div class="mini"><button class="add" data-act="clear-gro">Clear checked</button></div>' : ''}</section>
   </div>`;
+}
+function checkinPanel(){
+  const c = S.checkins?.[TODAY] || {}, days = Array.from({length:14}, (_, i) => addDays(i-13));
+  const scale = (k, label) => `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="width:62px">${label}</span>${[1,2,3,4,5].map(n => `<button class="chip ${c[k]===n?'on':''}" data-ck="${k}:${n}" aria-label="${label} ${n}">${n}</button>`).join('')}</div>`;
+  const line = k => days.map(d => S.checkins?.[d]?.[k] || 0);
+  const sleep = days.map(d => (R.health.find(h => h.date === d) || {}).sleep || 0);
+  const pts = (arr, max) => arr.map((v,i) => v ? `${(i/(days.length-1)*100).toFixed(1)},${(100 - v/max*92).toFixed(1)}` : null).filter(Boolean).join(' ');
+  return `<section class="panel"><h2>Daily check-in</h2>
+    <div style="display:grid;gap:8px">${scale('energy','Energy')}${scale('mood','Mood')}</div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:110px;margin-top:12px;border-bottom:2px solid var(--line)" role="img" aria-label="Energy, mood and sleep over the last 14 days">
+      <polyline points="${pts(sleep, 10)}" fill="none" stroke="var(--sage)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <polyline points="${pts(line('energy'), 5)}" fill="none" stroke="var(--green)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <polyline points="${pts(line('mood'), 5)}" fill="none" stroke="var(--orange)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <p class="note"><span style="color:var(--green)">■ Energy</span> · <span style="color:var(--orange)">■ Mood</span> · <span style="color:#8c9a78">■ Sleep</span> — last 14 days</p></section>`;
 }
 
 /* ================= WORK ================= */
@@ -389,9 +448,9 @@ function work(){
   const days = Array.from({length:14}, (_, i) => addDays(i));
   return `<div class="cols wideleft">
     <div>${sec('Next two weeks','shifts','Shift')}${timeline(days)}</div>
-    <div>${sec('Projects','projects','Project')}<section class="panel">
+    <div>${sec('Projects','projects','Project')}${S.projects.some(p => p.kind === 'move') ? '' : '<div class="mini" style="margin:-4px 0 10px"><button class="add" data-act="move">+ Start the move planner</button></div>'}<section class="panel">
     ${S.projects.map(p => { const tasks = p.tasks||[], costs = p.costs||[], spent = costs.reduce((a,b) => a + (+b.amt||0), 0), dn = tasks.filter(t => t.done).length;
-      return `<details class="fold" data-fold="${p.id}"><summary><span class="grow"><b>${esc(p.name)}</b><br><span class="mut">${esc(p.status)} · ${dn}/${tasks.length} · ${money(spent)}</span></span>${del('projects', p.id)}</summary>
+      return `<details class="fold" data-fold="${p.id}"><summary><span class="grow"><b>${esc(p.name)}</b><br><span class="mut">${esc(p.status)} · ${dn}/${tasks.length} · ${money(spent)}${p.budget ? ' of ' + money(p.budget) : ''}${p.date ? ' · ' + daysUntil(p.date) + ' days to go' : ''}</span></span>${del('projects', p.id)}</summary>
         ${tasks.length ? meter(dn/tasks.length) : ''}
         <ul class="list">${tasks.map(t => `<li><input type="checkbox" class="chk" data-ptask="${p.id}:${t.id}" ${t.done?'checked':''} aria-label="${esc(t.t)}"><span class="grow ${t.done?'done':''}">${esc(t.t)}</span><button class="x" data-psub="${p.id}:tasks:${t.id}" aria-label="Remove">×</button></li>`).join('')}
           ${costs.map(c => `<li><span class="grow mut">${esc(c.t)}</span><span class="num">${money(c.amt)}</span><button class="x" data-psub="${p.id}:costs:${c.id}" aria-label="Remove">×</button></li>`).join('')}</ul>
@@ -411,6 +470,12 @@ function gear(){
     <ul class="list">${[...S.maint].sort((a,b) => a.due.localeCompare(b.due)).map(m => { const n = daysUntil(m.due);
       return `<li><span class="grow">${esc(m.t)}<br><span class="mut">${nice(m.due)}${m.every?` · every ${m.every} days`:''}</span></span><span class="tag ${n<=3?'hot':''}">${n<0?'overdue':n+'d'}</span><button class="x" title="Done" aria-label="Mark done" data-mdone="${m.id}">✓</button>${del('maint', m.id)}</li>`; }).join('') || '<li class="mut">Oil changes, registration, vet visits…</li>'}</ul>
     <p class="note">Tap ✓ when done; repeating reminders roll forward.</p></section>
+  <section class="panel">${ph('Van hunt','vans','Listing')}
+    <ul class="list">${[...S.vans].sort((a,b) => (a.price||0) - (b.price||0)).map(v => `<li><span class="grow"><b>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a>` : esc(v.name)}</b><br><span class="mut">${(+v.miles||0).toLocaleString()} mi${v.miles && v.price ? ` · ${money2(v.price / v.miles)}/mi` : ''}${v.notes ? ' · ' + esc(v.notes) : ''}</span></span><span class="num">${money(v.price)}</span>${del('vans', v.id)}</li>`).join('') || '<li class="mut">Save listings to compare.</li>'}</ul>
+    ${(() => { const g = S.goals.find(x => /van/i.test(x.name)), cheapest = [...S.vans].sort((a,b) => (a.price||0) - (b.price||0))[0]; return g && cheapest ? `<p class="note">Van fund: ${money(g.saved)} saved · cheapest listing is ${money(cheapest.price)}${cheapest.price > g.saved ? ` (${money(cheapest.price - g.saved)} to go)` : ''}.</p>` : ''; })()}</section>
+  <section class="panel">${ph('Dog care','dog','Entry')}
+    <ul class="list">${[...S.dog].sort((a,b) => b.date.localeCompare(a.date)).slice(0, 12).map(x => `<li><span class="tag">${esc(x.type)}</span><span class="grow">${esc(x.text)}<br><span class="mut">${nice(x.date)}</span></span>${del('dog', x.id)}</li>`).join('') || '<li class="mut">Vet visits, meds, food and notes.</li>'}</ul>
+    <p class="note">Add repeating vet or med reminders under Maintenance.</p></section>
   <section class="panel">${ph('Packing lists','packs','List')}
     ${S.packs.map(k => { const dn = k.items.filter(i => i.done).length;
       return `<details class="fold" data-fold="${k.id}"><summary><span class="grow"><b>${esc(k.name)}</b><br><span class="mut">${dn}/${k.items.length} packed</span></span>${del('packs', k.id)}</summary>
@@ -482,6 +547,46 @@ function drawNw(){
   nwObs = new ResizeObserver(draw); nwObs.observe(s); draw();
 }
 
+/* ================= bank CSV import ================= */
+function parseCSV(text){
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i+1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i+1] === '\n') i++; row.push(f); f = ''; if (row.some(x => x.trim())) rows.push(row); row = []; }
+    else f += c;
+  }
+  row.push(f); if (row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+function importCSV(text){
+  const rows = parseCSV(text); if (rows.length < 2) return alertSheet('That file looks empty.');
+  const hi = rows.findIndex(r => r.some(c => /date/i.test(c)) && r.some(c => /amount|debit/i.test(c)));
+  if (hi < 0) return alertSheet("I couldn't find Date and Amount columns in that file. Most banks call them that; try the CSV export from your bank's transactions page.");
+  const h = rows[hi].map(c => c.trim().toLowerCase()), col = re => h.findIndex(c => re.test(c));
+  const iD = col(/date/), iDesc = col(/description|memo|payee|merchant|name|details/), iAmt = col(/^amount|amount$/), iDeb = col(/debit|withdrawal/), iCat = col(/category/);
+  const num = v => +String(v||'').replace(/[$,\s]/g, '').replace(/^\((.*)\)$/, '-$1') || 0;
+  const data = rows.slice(hi+1).filter(r => r.length >= h.length - 1);
+  const anyNeg = iAmt >= 0 && data.some(r => num(r[iAmt]) < 0);
+  const month = TODAY.slice(0, 7), sums = {}; let count = 0, skipped = 0;
+  for (const r of data) {
+    const d = new Date(r[iD]); const ds = isNaN(d) ? '' : ymd(d);
+    if (ds && ds.slice(0, 7) !== month) { skipped++; continue; }
+    const desc = String(r[iDesc] ?? '').toLowerCase();
+    if (/payment|transfer|thank you|deposit|refund|autopay|interest paid/.test(desc)) continue;
+    let amt = iDeb >= 0 && r[iDeb] ? Math.abs(num(r[iDeb])) : iAmt >= 0 ? num(r[iAmt]) : 0;
+    if (iDeb < 0) { if (anyNeg) { if (amt >= 0) continue; amt = -amt; } }
+    if (!amt) continue;
+    const cat = catFor(desc + ' ' + String(iCat >= 0 ? r[iCat] : '').toLowerCase());
+    sums[cat] = (sums[cat] || 0) + amt; count++;
+  }
+  if (!count) return alertSheet(`No spending for ${month} found in that file${skipped ? ` (${skipped} rows were from other months)` : ''}.`);
+  Object.entries(sums).forEach(([cat, amt]) => { let g = S.budget.find(x => x.cat === cat); if (!g) { g = {id:uid(), cat, limit:0, spent:0}; S.budget.push(g); } g.spent = Math.round(amt); });
+  save('budget'); render();
+  alertSheet(`Imported ${count} purchases from this month: ` + Object.entries(sums).sort((a,b) => b[1]-a[1]).map(([c,a]) => `${c} ${money(a)}`).join(' · ') + '. Set a limit on any new category with the + Category button.');
+}
+
 /* ================= quick add, search, settings ================= */
 function writeBrief(){ render(); }
 function applyActions(actions){
@@ -511,7 +616,7 @@ function dayWord(t){
 function catFor(t){
   const known = S.budget.find(g => t.includes(g.cat.toLowerCase()));
   if (known) return known.cat;
-  const guess = [[/grocer|market|trader|whole foods|walmart|rouses/, 'Groceries'], [/\bgas\b|fuel|shell|exxon|chevron/, 'Gas'], [/gear|rei|camp|outdoor|huckberry/, 'Gear and camping'], [/lunch|dinner|breakfast|brunch|coffee|bar|beer|drinks|restaurant|takeout|pizza|tacos/, 'Eating out']].find(([r]) => r.test(t));
+  const guess = [[/grocer|market|trader|whole foods|walmart|rouses|costco|aldi|kroger|h-e-b|heb/, 'Groceries'], [/\bgas\b|fuel|shell|exxon|chevron|valero|circle k|racetrac|automotive/, 'Gas'], [/gear|rei|camp|outdoor|huckberry/, 'Gear and camping'], [/lunch|dinner|breakfast|brunch|coffee|\bbar\b|beer|drink|restaurant|dining|takeout|pizza|taco|burger|cafe|food & drink|doordash|uber eats/, 'Eating out']].find(([r]) => r.test(t));
   return guess ? guess[1] : 'Other';
 }
 function parseQuick(text){
@@ -567,6 +672,12 @@ function searchAll(q){
   S.assets.filter(a => hit(a.name) || hit(a.note)).forEach(a => add('Asset', 'gear', a.name, money(a.value)));
   S.maint.filter(m => hit(m.t)).forEach(m => add('Maintenance', 'gear', m.t, nice(m.due)));
   S.watch.filter(w => hit(w.name)).forEach(w => add('Watchlist', 'gear', w.name, w.price ? money(w.price) : ''));
+  S.subs.filter(x => hit(x.name)).forEach(x => add('Subscription', 'money', x.name, `${money2(x.amt)} ${x.cycle}`));
+  S.habits.filter(h => hit(h.name)).forEach(h => add('Habit', 'today', h.name, `${habitStreak(h)} day streak`));
+  S.groceries.filter(g => hit(g.t)).forEach(g => add('Grocery', 'health', g.t));
+  Object.entries(S.mealplan||{}).filter(([,m]) => hit(m)).forEach(([d,m]) => add('Meal plan', 'health', m, d));
+  S.vans.filter(v => hit(v.name) || hit(v.notes)).forEach(v => add('Van', 'gear', v.name, money(v.price)));
+  S.dog.filter(x => hit(x.text) || hit(x.type)).forEach(x => add('Dog', 'gear', x.text, `${x.type} · ${nice(x.date)}`));
   S.packs.forEach(k => { if (hit(k.name)) add('Packing list', 'gear', k.name); k.items.filter(i => hit(i.t)).forEach(i => add('Packing', 'gear', i.t, k.name)); });
   return out.slice(0, 40);
 }
@@ -583,9 +694,15 @@ function openSettings(){
     <p class="mut" style="margin:0">YouTube and Google Calendar: Google keeps this connection for about an hour at a time, so reconnect whenever the YouTube shelf asks.</p>
     <div class="mini"><button type="button" class="btn alt" data-s="google">${live?.googleToken() ? 'Google connected ✓ (reconnect)' : 'Connect YouTube + Google Calendar'}</button>${live ? '<button type="button" class="btn alt" data-s="out">Sign out</button>' : ''}</div>
     <p class="mut" style="margin:0">Apple Health: your iPhone Shortcut sends steps, sleep and workouts each night. News and finds refresh every morning from your sites.</p>
+    <p class="mut" style="margin:0">Backup: save a copy of everything you've entered.</p>
+    <div class="mini"><button type="button" class="btn alt" data-s="download">Download backup</button><button type="button" class="btn alt" data-s="copy">Copy backup</button><label class="btn alt" style="display:inline-grid;place-items:center">Restore…<input type="file" accept=".json,application/json" id="restore" hidden></label></div>
     ${live ? '' : '<p class="note">This is the preview with sample data. Connections work on the live app.</p>'}
     <button type="button" class="btn" data-close>Done</button>`);
-  $('#sheetForm').querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+  const backup = () => { const o = {app:'Stephone 4.2', saved:new Date().toISOString()}; KEYS.forEach(k => o[k] = S[k]); return JSON.stringify(o, null, 1); };
+  $('#restore').onchange = e => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { try { const o = JSON.parse(fr.result); if (o.app !== 'Stephone 4.2') throw new Error('not a Stephone backup'); KEYS.forEach(k => { if (k in o) { S[k] = o[k]; save(k); } }); render(); alertSheet('Restored your backup from ' + new Date(o.saved).toLocaleString() + '.'); } catch (err) { alertSheet('Could not restore: ' + err.message); } }; fr.readAsText(f); };
+  $('#sheetForm').querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
+    if (b.dataset.s === 'download') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup()], {type:'application/json'})); a.download = `stephone-backup-${TODAY}.json`; document.body.appendChild(a); a.click(); a.remove(); return; }
+    if (b.dataset.s === 'copy') { try { await navigator.clipboard.writeText(backup()); b.textContent = 'Copied ✓'; } catch (e) { alertSheet('Copy was blocked here; use Download backup instead.'); } return; }
     if (!live) return alertSheet('Connections work once the app is live.');
     if (b.dataset.s === 'google') live.connectGoogle(); else live.signOut();
   });
@@ -598,7 +715,7 @@ function checkStreak(){
   }
 }
 $('#view').addEventListener('click', async e => {
-  const t = e.target.closest('[data-add],[data-del],[data-filter],[data-act],[data-mdone],[data-goal],[data-padd],[data-psub],[data-abal],[data-wprice],[data-kadd],[data-ksub],[data-kreset],[data-shelf]'); if (!t) return;
+  const t = e.target.closest('[data-add],[data-del],[data-filter],[data-act],[data-mdone],[data-goal],[data-padd],[data-psub],[data-abal],[data-wprice],[data-kadd],[data-ksub],[data-kreset],[data-ck],[data-paid],[data-shelf]'); if (!t) return;
   const d = t.dataset;
   if (d.add) addTo(d.add);
   if (d.del) { e.preventDefault(); S[d.del] = S[d.del].filter(x => x.id !== d.id); save(d.del); render(); }
@@ -610,6 +727,10 @@ $('#view').addEventListener('click', async e => {
   if (d.psub) { e.preventDefault(); const [pid, list, id] = d.psub.split(':'), p = S.projects.find(x => x.id === pid); p[list] = p[list].filter(x => x.id !== id); save('projects'); render(); }
   if (d.kadd) { const k = S.packs.find(x => x.id === d.kadd); openForm('item', o => { k.items.push({id:uid(), t:o.t, done:false}); save('packs'); }); }
   if (d.ksub) { e.preventDefault(); const [kid, iid] = d.ksub.split(':'), k = S.packs.find(x => x.id === kid); k.items = k.items.filter(i => i.id !== iid); save('packs'); render(); }
+  if (d.paid) { const b = S.bills.find(x => x.id === d.paid); if (b.every && b.every !== 'once') b.due = rollDate(b.due, b.every); else S.bills = S.bills.filter(x => x !== b); save('bills'); render(); }
+  if (d.ck) { const [k, n] = d.ck.split(':'); S.checkins = {...S.checkins, [TODAY]: {...(S.checkins?.[TODAY]||{}), [k]: +n}}; save('checkins'); render(); }
+  if (d.act === 'clear-gro') { S.groceries = S.groceries.filter(g => !g.done); save('groceries'); render(); }
+  if (d.act === 'move') { const t0 = addDays(120); S.projects.push({id:uid(), kind:'move', name:'Move planner', status:'Planning', date:t0, budget:0, tasks:['Pick a target move date', 'Get a moving quote', 'List the house', 'Schedule a final walkthrough', 'Set up utilities and internet at the new place', 'Plan solar and power', 'Forward mail', 'Change address on accounts', 'Pack the shop and gear', 'Book help or a truck'].map(t => ({id:uid(), t, done:false})), costs:[], photos:[]}); save('projects'); render(); }
   if (d.kreset) { S.packs.find(x => x.id === d.kreset).items.forEach(i => i.done = false); save('packs'); render(); }
   if (d.abal) { const x = S.accounts.find(v => v.id === d.abal); openForm('balance', o => { x.bal = o.bal; save('accounts'); recordNetWorth(); }, x); }
   if (d.wprice) { const x = S.watch.find(v => v.id === d.wprice); openForm('price', o => { x.price = o.price; save('watch'); }, x); }
@@ -621,6 +742,10 @@ $('#view').addEventListener('change', async e => {
   if (d.tog) { S[d.tog].find(x => x.id === d.id).done = t.checked; save(d.tog); if (d.tog === 'routine') checkStreak(); render(); }
   if (d.plan) { S.workouts.find(w => w.id === d.plan).plan = t.value; save('workouts'); }
   if (d.ptask) { const [pid, tid] = d.ptask.split(':'), p = S.projects.find(x => x.id === pid); p.tasks.find(x => x.id === tid).done = t.checked; save('projects'); render(); }
+  if (d.habit) { const h = S.habits.find(x => x.id === d.habit); h.log = {...(h.log||{})}; if (t.checked) h.log[TODAY] = 1; else delete h.log[TODAY]; save('habits'); render(); }
+  if (d.gro) { S.groceries.find(x => x.id === d.gro).done = t.checked; save('groceries'); render(); }
+  if (d.mplan) { S.mealplan = {...S.mealplan, [d.mplan]: t.value}; save('mealplan'); }
+  if ('csv' in d && t.files[0]) { const fr = new FileReader(); fr.onload = () => importCSV(String(fr.result)); fr.readAsText(t.files[0]); t.value = ''; }
   if (d.pitem) { const [kid, iid] = d.pitem.split(':'); S.packs.find(x => x.id === kid).items.find(i => i.id === iid).done = t.checked; save('packs'); render(); }
 });
 $('#ask').onclick = openSearch;
@@ -649,7 +774,7 @@ self.SVAPP = {CFG, R, EMPTY, KEYS, TODAY, addDays, ymd, render, resets, writeBri
   mode: () => {}};
 if (CFG && CFG.firebase) {
   SVAPP.gate('<section class="panel gate" style="margin-top:20px"><h2 style="justify-content:center">Loading your day<span class="blink">_</span></h2></section>');
-  import('./live.js?v=5').then(m => m.start(self.SVAPP)).catch(e => alertSheet('Could not start: ' + e.message));
+  import('./live.js?v=6').then(m => m.start(self.SVAPP)).catch(e => alertSheet('Could not start: ' + e.message));
 } else {
   loadPreview(); render();
 }
