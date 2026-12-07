@@ -1,0 +1,24 @@
+name: Refresh news and finds
+on:
+  schedule:
+    - cron: '17 10 * * *'   # every morning, about 4:17 a.m. Central
+  workflow_dispatch: {}
+  push:
+    paths: ['scripts/**']
+permissions:
+  contents: write
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save fast-xml-parser@4
+      - run: node scripts/fetch-feeds.mjs
+      - name: Save feeds.json
+        run: |
+          git config user.name "stephone-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add feeds.json
+          git diff --cached --quiet || (git commit -m "Refresh feeds" && git push)
