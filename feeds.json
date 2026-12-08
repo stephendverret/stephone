@@ -1,53 +1,349 @@
 {
- "updated": "2026-12-07T15:38:11.739Z",
+ "updated": "2026-12-08T21:58:07.866Z",
  "items": [
   {
-   "source": "Wired",
+   "source": "Outside",
    "kind": "news",
-   "title": "How a Secret Longevity Project in Bhutan Fell Apart",
-   "link": "https://www.wired.com/story/bhutan-secret-longevity-project-fell-apart/",
-   "date": "2026-12-07T12:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b12d2e516e27269a0832e62/master/pass/112726-Bhutan%20Bitcoin%20City.jpg"
+   "title": "A Six-Year-Old Survived a Night Alone in the Arizona Mountains. He Even Helped With His Own Rescue.",
+   "link": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/missing-6-year-old-arizona-hiker-rescue/",
+   "date": "2026-12-08T20:55:54.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/ahmed-rocks-rescue_h.jpeg?width=1200"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "New Details Emerge About the Grand Mesa Snowcat Accident and Five-Day Recovery",
+   "link": "https://www.outsideonline.com/outdoor-adventure/snow-sports/colorado-snowcat-recovery/",
+   "date": "2026-12-08T20:14:26.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/Cat1.jpg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "2027 Kia Telluride X-Pro Review: 800 Miles of Towing Couldn’t Be Easier",
+   "link": "https://gearjunkie.com/motors/2027-kia-telluride-x-pro-review-800-miles-of-towing-couldnt-be-easier",
+   "date": "2026-12-08T19:36:32.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/2027-Kia-Telluride-X-Pro-water-crossing.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Field Mag",
+   "kind": "shop",
+   "title": "Ultralight's Favorite Midlayer Material Gets a Natural Update With Alpha Wool",
+   "link": "https://www.fieldmag.com/articles/polartec-alpha-wool",
+   "date": "2026-12-08T19:30:00.000Z",
+   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3Dc3CQqLO3jhbWjpvienWp/2bb03f900891037f220e27774e279d81/polartec-alpha-wool-feature-far-pointe-zip-up-facial-closeup.jpg?w=600"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "Tash Sultana Visits Shenandoah National Park",
+   "link": "https://www.outsideonline.com/adventure-travel/national-parks/tash-sultana-visits-shenandoah-national-park/",
+   "date": "2026-12-08T18:44:17.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/11/L1230374-1-e1795554167845.jpg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "TEKTO’s Debut Fixed-Blade Is Built for Elk Camp and Beyond: X1 Atlas Review",
+   "link": "https://gearjunkie.com/knives/tekto-x1-atlas-review",
+   "date": "2026-12-08T18:02:24.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/11/TEKTO-X1-Atlas-review.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "Learning to Fly: How To Get Started Paragliding",
+   "link": "https://gearjunkie.com/adventure/learning-to-fly-how-to-start-paragliding",
+   "date": "2026-12-08T17:33:53.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/Liz-Dengler-flying-in-the-mountains-of-Colorado.jpg?w=700&#038;ssl=1"
   },
   {
    "source": "Wired",
    "kind": "news",
-   "title": "Astronomers Release the Most Detailed 3D Map of the Milky Way",
-   "link": "https://www.wired.com/story/most-detailed-3d-milky-way-map/",
-   "date": "2026-12-07T11:30:00.000Z",
-   "image": "https://media.wired.com/photos/6b11ef9a976a1b539989647f/master/pass/V%C3%ADa%20L%C3%A1ctea%20Mapa%20ESA%20ok.jpg"
+   "title": "Google Wants AI Art to Grow Up—and Hired an Ex-Apple Designer to Lead the Effort",
+   "link": "https://www.wired.com/story/google-wants-ai-art-to-grow-up-and-hired-an-ex-apple-designer-to-lead-the-effort/",
+   "date": "2026-12-08T17:00:00.000Z",
+   "image": "https://media.wired.com/clips/6b17e36548f713d899154a7e/master/pass/nano-banana__spatial-demo-drag-to-move__16-9%20(1).mp4"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "Consider This Your Holiday Golf Shopping Mulligan",
+   "link": "https://coolmaterial.com/lifestyle/golf/golf-holiday-sales-2026/",
+   "date": "2026-12-08T16:15:11.000Z",
+   "image": ""
   },
   {
    "source": "Wired",
    "kind": "news",
-   "title": "Eli Lilly’s New Obesity Drug Led to More Weight Loss Than Zepbound",
-   "link": "https://www.wired.com/story/eli-lillys-new-obesity-drug-led-to-more-weight-loss-than-zepbound/",
-   "date": "2026-12-07T11:30:00.000Z",
-   "image": "https://media.wired.com/photos/6b16747b5a299417ef192526/master/pass/GettyImages-2243677133%20(1).jpg"
+   "title": "Best Laptops for College Students (2026): MacBooks and Beyond",
+   "link": "https://www.wired.com/story/best-college-laptops/",
+   "date": "2026-12-08T14:30:00.000Z",
+   "image": "https://media.wired.com/photos/6a2884080d6aa02c6a8ce0e6/master/pass/The-Best-Laptops-for-College-Students.jpg"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "The Coolest Fitness Gifts for 2026",
+   "link": "https://coolmaterial.com/lifestyle/health/coolest-fitness-gifts-2026/",
+   "date": "2026-12-08T14:24:56.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "If You Always Get Stuck Planning the Golf Trip, You Need to Know About Birdie Houses",
+   "link": "https://coolmaterial.com/lifestyle/golf/birdie-houses-golf-vacation-rentals/",
+   "date": "2026-12-08T13:59:54.000Z",
+   "image": ""
   },
   {
    "source": "Wired",
    "kind": "news",
-   "title": "ICE Admits It Paused Training That Top Officials Swore Under Oath Was Happening",
-   "link": "https://www.wired.com/story/ice-admits-it-paused-training-that-top-officials-swore-under-oath-was-happening/",
-   "date": "2026-12-07T11:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b13267780b8f5bc425d675a/master/pass/GettyImages-2243659898.jpg"
+   "title": "Commodore Callback 8020 Review: Nostalgic Charm, Real Friction",
+   "link": "https://www.wired.com/review/commodore-callback-8020/",
+   "date": "2026-12-08T13:00:00.000Z",
+   "image": "https://media.wired.com/photos/6b16eb2127e52645a8d96b29/master/pass/DSC_0590.jpg"
   },
   {
    "source": "Wired",
    "kind": "news",
-   "title": "The Potential Case—Sorry, Cases—Against Jensen Huang",
-   "link": "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang/",
-   "date": "2026-12-07T11:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b161987351dff3df30c7a21/master/pass/WIRED-jensen-elena-lacey.jpg"
+   "title": "A Creator Tracked How Often MrBeast Holds People in Captivity—It’s a Lot",
+   "link": "https://www.wired.com/story/a-creator-tracked-how-often-mrbeast-holds-people-in-captivity-its-a-lot/",
+   "date": "2026-12-08T12:00:00.000Z",
+   "image": "https://media.wired.com/photos/6b17f08998b03b48c9201bc1/master/pass/120826_MrBeast-Captivity.jpg"
   },
   {
    "source": "Wired",
    "kind": "news",
-   "title": "The Best Portable CD Players (2026)",
-   "link": "https://www.wired.com/story/best-portable-cd-player/",
-   "date": "2026-12-07T11:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b134ffd556b0d91ff1b8718/master/pass/The-Best-Portable-CD-Players.jpg"
+   "title": "The Best Laptop Backpacks for Work, Travel, and More (2026)",
+   "link": "https://www.wired.com/story/best-laptop-backpacks/",
+   "date": "2026-12-08T11:45:00.000Z",
+   "image": "https://media.wired.com/photos/6a9b6e21074e05014033d571/master/pass/The-Best-Laptop-Backpacks-I%E2%80%99ve-Tested-for-Work,-Travel,-and-Everyday-Life.jpg"
+  },
+  {
+   "source": "Wired",
+   "kind": "news",
+   "title": "Hinge’s CEO Wants You to Get Offline",
+   "link": "https://www.wired.com/story/the-big-interview-podcast-jackie-jantos-hinge/",
+   "date": "2026-12-08T11:30:00.000Z",
+   "image": "https://media.wired.com/photos/6b1360011a8bb8dfb13e5b52/master/pass/Big-Interview-UV-Solo-Jackie-Jantos.jpg"
+  },
+  {
+   "source": "Wired",
+   "kind": "news",
+   "title": "The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+   "link": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+   "date": "2026-12-08T11:30:00.000Z",
+   "image": "https://media.wired.com/photos/6b171badd24c4762c5cab3c0/master/pass/Startup-Promising-Cleaner-Rare-Earths-Business-Alta-Tech2026-1.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Longines Rings in Year of the Goat With Two Master Collection Limited Editions",
+   "link": "https://manofmany.com/watches/longines-master-collection-year-of-the-goat",
+   "date": "2026-12-08T11:07:31.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/Longines-Master-Collection-Year-of-the-Goat-600x400.jpeg"
+  },
+  {
+   "source": "Wired",
+   "kind": "news",
+   "title": "Yoto Player and Yoto Mini 4th Gen Review (2026): More Convenient Than Ever",
+   "link": "https://www.wired.com/review/yoto-player-mini-4th-gen/",
+   "date": "2026-12-08T11:00:00.000Z",
+   "image": "https://media.wired.com/photos/6b176c39beef23d29880dde6/master/pass/Review--Yoto-Player-and-Yoto-Mini-(4th-Gen).jpg"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "I Tested the Helly Hansen Women’s Crew Midlayer Jacket 2.0 on a Boat and in Boston’s Chilly Fall Weather. Here’s My Verdict.",
+   "link": "https://www.outsideonline.com/outdoor-gear/clothing-apparel/helly-hansen-womens-crew-midlayer-jacket/",
+   "date": "2026-12-08T10:11:43.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/helly-hansen-womens-crew-midlayer-jacket_h.jpg?width=1200"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "33 Best Camping Gifts and Gadgets for Outdoor Lovers",
+   "link": "https://manofmany.com/tech/gear/camping-gifts",
+   "date": "2026-12-08T07:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-camping-gifts-and-gadgets-for-outdoor-lovers-600x400.jpg"
+  },
+  {
+   "source": "Carryology",
+   "kind": "shop",
+   "title": "MiiR x Carryology Special Edition Titanium Camp Cup",
+   "link": "https://www.carryology.com/projects/carry-collaborations/miir-x-carryology-special-edition-titanium-camp-cup/",
+   "date": "2026-12-08T06:27:10.000Z",
+   "image": "https://www.carryology.com/wp-content/uploads/2026/12/MiiR-×-Carryology-Titanium-Camp-Cup-12.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "73 Best Fitness Gifts for Runners, Lifters and Athletes",
+   "link": "https://manofmany.com/culture/fitness/fitness-gifts",
+   "date": "2026-12-08T05:46:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-fitness-gifts-for-runners-lifters-and-athletes-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "22 Best BBQ Gifts for Grill Masters and Barbecue Lovers",
+   "link": "https://manofmany.com/culture/bbq-gifts",
+   "date": "2026-12-08T05:29:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-bbq-gifts-for-grill-masters-and-barbecue-lovers-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Alinea x Made In: Grant Achatz’s First Signature Knife and Tool Set",
+   "link": "https://manofmany.com/culture/food/alinea-x-made-in-grant-achatz-collection",
+   "date": "2026-12-08T05:01:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/11/feature-alinea-x-made-in-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "34 Best Gifts for Gamers",
+   "link": "https://manofmany.com/entertainment/gaming/gifts-for-gamers",
+   "date": "2026-12-08T05:00:00.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-gifts-for-gamers-1-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "Australia’s Cheapest Electricity Would Come Mostly From Renewables, CSIRO Finds",
+   "link": "https://manofmany.com/culture/csiro-renewable-energy-cheapest-electricity",
+   "date": "2026-12-08T04:55:53.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/Renewable-Energy-CSIRO-600x400.jpg"
+  },
+  {
+   "source": "Man of Many",
+   "kind": "shop",
+   "title": "See the First Images From NASA’s Nancy Grace Roman Space Telescope",
+   "link": "https://manofmany.com/culture/nasa-roman-space-telescope-first-images",
+   "date": "2026-12-08T04:52:27.000Z",
+   "image": "https://manofmany.com/wp-content/uploads/2026/12/NASA-Nancy-Grace-Roman-Space-Telescope-First-Images-600x400.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Salomon Piled 59mm of Foam Under Its S/LAB SLR Max Sunday Long Run Shoe",
+   "link": "https://hiconsumption.com/style/salomon-s-lab-slr-max/",
+   "date": "2026-12-08T01:03:12.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Salomon-S-Lab-SLR-Max-00-Hero-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Bruder Armed Land Rover’s Dakar Class-Winning Defender Rally Team With a Pop-Top Expedition Trailer",
+   "link": "https://hiconsumption.com/motors/bruder-defender-rally-dakar-trailer/",
+   "date": "2026-12-08T00:59:33.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Bruder-x-Land-Rover-Defender-Dakar-Trailer-0-Hero-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "EMC Spent 2,300 Hours Raising This Reaper Black Mercedes G-Wagen Wolf From the Dead",
+   "link": "https://hiconsumption.com/motors/1990-mercedes-benz-250gd-by-expedition-motor-company-bat/",
+   "date": "2026-12-08T00:53:14.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/1990-Mercedes-Benz-250GD-Cabriolet-0-Hero-v2-900x600.jpg"
+  },
+  {
+   "source": "HiConsumption",
+   "kind": "shop",
+   "title": "Seiko Roughed Up This Prospex Sumo Dive Watch to Match Sumatran Rhino Skin",
+   "link": "https://hiconsumption.com/watches/seiko-prospex-sumo-rhino-hbc012j1/",
+   "date": "2026-12-08T00:42:47.000Z",
+   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Seiko-Prospex-HBC012J1-Rhino-Indonesia-Limited-Edition-0-Hero-900x600.jpg"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "Mount Baldy Hiking Trails Reopen Six Days After Forest Service Closure",
+   "link": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/mount-baldy-hiking-trails-reopen-six-days-after-forest-service-closure/",
+   "date": "2026-12-07T21:28:25.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/baldy-bald-open_h.jpeg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "Don’t Follow My Tracks: Valentin Delluc Speedrides Mammoth — You Can’t",
+   "link": "https://gearjunkie.com/winter/skiing/valentin-delluc-speedriding-mammoth-mountain",
+   "date": "2026-12-07T20:36:48.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/Speedriding-Mammoth-Mountain-Chairlift.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "Why Winter Is the Prime Time for Stargazing, According to a Meteorologist",
+   "link": "https://www.outsideonline.com/adventure-travel/advice/best-winter-stargazing-trips/",
+   "date": "2026-12-07T18:09:06.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/Boreas-Pass-Road-Winter-Darky-Sky-CREDIT-Town-of-Breckenridge-scaled.jpg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "Bizarre Foods’ Andrew Zimmern’s Five Travel Gear Essentials",
+   "link": "https://gearjunkie.com/travel/bizarre-foods-andrew-zimmerns-five-travel-gear-essentials",
+   "date": "2026-12-07T17:51:53.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/11/Andrew-Zimmern-Bangkok-Street-Food.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "The 14 Best Ski and Snowboard Deals From Sun &#038; Ski’s Winter Sale",
+   "link": "https://www.outsideonline.com/outdoor-gear/gear-news/sun-and-ski-winter-sale-deals-2026/",
+   "date": "2026-12-07T17:42:45.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/sun-ski-winter-sale-deals_h.jpg?width=1200"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "24 Hours in Paris",
+   "link": "https://coolmaterial.com/feature/24-hours-in-paris/",
+   "date": "2026-12-07T17:00:23.000Z",
+   "image": ""
+  },
+  {
+   "source": "Outside",
+   "kind": "news",
+   "title": "The Cycling Capital of the North",
+   "link": "https://www.outsideonline.com/adventure-travel/destinations/the-cycling-capital-of-the-north/",
+   "date": "2026-12-07T16:39:33.000Z",
+   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/A56A0528-scaled.jpg?width=1200"
+  },
+  {
+   "source": "GearJunkie",
+   "kind": "shop",
+   "title": "The Ultimate Stay-Put Swimsuits? Jolyn x Eryn Krouse Surf Collection",
+   "link": "https://gearjunkie.com/apparel/jolyn-x-eryn-krouse-surf-collection-review",
+   "date": "2026-12-07T16:30:06.000Z",
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/Jolyn-x-Eryn-Krouse-swimwear-surf-contest.jpg?w=700&#038;ssl=1"
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "The Coolest Travel Gifts for 2026",
+   "link": "https://coolmaterial.com/travel/coolest-travel-gifts-2026/",
+   "date": "2026-12-07T13:24:24.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "The Priceless James Dean Story Behind This $1,875 Necklace",
+   "link": "https://coolmaterial.com/feature/james-dean-necklace/",
+   "date": "2026-12-07T12:12:48.000Z",
+   "image": ""
+  },
+  {
+   "source": "Cool Material",
+   "kind": "shop",
+   "title": "This Champagne Oasis Is Less Than an Hour From Paris",
+   "link": "https://coolmaterial.com/travel/france-royal-champagne-hotel-spa/",
+   "date": "2026-12-07T11:43:33.000Z",
+   "image": ""
   },
   {
    "source": "Carryology",
@@ -56,150 +352,6 @@
    "link": "https://www.carryology.com/liking/the-case-for-blending-merino/",
    "date": "2026-12-07T10:46:28.000Z",
    "image": "https://www.carryology.com/wp-content/uploads/2026/12/Testing-the-Ibex-Indie-Hoody.jpg"
-  },
-  {
-   "source": "Wired",
-   "kind": "news",
-   "title": "Best Organic Mattresses (2026): Certified Nontoxic, Natural Sleep",
-   "link": "https://www.wired.com/story/the-best-organic-mattresses/",
-   "date": "2026-12-07T10:38:00.000Z",
-   "image": "https://media.wired.com/photos/6a6d33f7640d970a7cb35f75/master/pass/The-Best-Organic-Mattresses.jpg"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "The Topo Hydroventure Is the Most Durable Waterproof Running Shoe I’ve Ever Owned",
-   "link": "https://www.outsideonline.com/outdoor-gear/run/topo-hydroventure-review/",
-   "date": "2026-12-07T10:21:47.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/Topo-Hydroventure-Feature.jpg?width=1200"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "The Best Heated Gear for Cold Skiers and Hikers",
-   "link": "https://www.outsideonline.com/outdoor-gear/clothing-apparel/best-heated-gear-gloves-socks-jackets/",
-   "date": "2026-12-07T10:08:44.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/best-heated-gear-skiers-hikers_h.jpg?width=1200"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "27 Best Home Gifts for Homeowners",
-   "link": "https://manofmany.com/tech/gear/home-gifts",
-   "date": "2026-12-07T07:29:00.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-home-gifts-for-homeowners-1-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "21 Best Wine Gifts for Wine Lovers",
-   "link": "https://manofmany.com/culture/drinks/wine-gifts",
-   "date": "2026-12-07T05:29:00.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/wine-gifts-feature-v2-1200x900-1-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "6 Best Premixed Cocktails &#038; RTDs For Summer",
-   "link": "https://manofmany.com/culture/drinks/best-craft-rtds",
-   "date": "2026-12-07T05:24:32.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/6-Best-Premixed-Cocktails-RTDs-For-Summer-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "Dyson R2 Nurovi Wash+Dry Review: My Floors Were Dirtier Than I Thought",
-   "link": "https://manofmany.com/tech/appliances-tvs/dyson-r2-nurovi-wash-dry-review",
-   "date": "2026-12-07T05:15:44.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/Dyson-R2-Nurovi-Wash-Dry-robot-vacuum-cleaner-Light-greyVinca-blue-images-8-1-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "Jerry Seinfeld, Steve McQueen Porsche 917K is Back Up for Auction and Could Fetch $25 Million",
-   "link": "https://manofmany.com/auto/cars/jerry-seinfeld-steve-mcqueen-porsche-917k-auction",
-   "date": "2026-12-07T03:48:14.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2025/01/Jerry-Seinfeld-917K-auction-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "35 Best Gifts for Foodies",
-   "link": "https://manofmany.com/culture/food/gifts-for-foodies",
-   "date": "2026-12-07T03:29:00.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-gifts-for-foodies-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "Nivada Grenchen’s New Chronograph Has a Dial Made From a Real Swedish Meteorite",
-   "link": "https://manofmany.com/watches/nivada-grenchen-chronomaster-meteorite",
-   "date": "2026-12-07T01:46:55.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/Nivada-Grenchen-Chronomaster-100-Years-38-mm-watch-images-1-600x400.jpg"
-  },
-  {
-   "source": "Man of Many",
-   "kind": "shop",
-   "title": "29 Best Gifts for Teenage Boys",
-   "link": "https://manofmany.com/culture/gifts-for-teenage-boys",
-   "date": "2026-12-07T01:29:00.000Z",
-   "image": "https://manofmany.com/wp-content/uploads/2026/12/best-gifts-for-teenage-boys-1-600x400.jpg"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "I’m a Cross-Country Skier. Here’s What I Learned From a Ski Machine Workout Class in NYC.",
-   "link": "https://www.outsideonline.com/health/training-performance/nrthrn-strong-cross-country-skiing-workout-class/",
-   "date": "2026-12-06T20:55:43.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/cross-country-skiier-red-suit.jpg?width=1200"
-  },
-  {
-   "source": "Wired",
-   "kind": "news",
-   "title": "Tidal Is Building a Safe Haven From AI Music Slop",
-   "link": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
-   "date": "2026-12-06T12:00:00.000Z",
-   "image": "https://media.wired.com/photos/6b12ed5d1894440aea0bcfeb/master/pass/GettyImages-1245691514.jpg"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "I’m a Trained Chef and Mom of Two. The Made In Carbon Steel Griddle Replaced Every Pan in My Kitchen.",
-   "link": "https://www.outsideonline.com/outdoor-gear/tools/made-in-carbon-steel-griddle-four-year-test/",
-   "date": "2026-12-06T10:20:45.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/made-in-carbon-steel-griddle_h.jpg?width=1200"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "How a New Wave of Women-Led Ski Brands Is Taking On the Boys’ Club",
-   "link": "https://www.outsideonline.com/outdoor-gear/snow-sports-gear/women-owned-ski-brands/",
-   "date": "2026-12-06T09:41:20.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/11/girls-club_gstaad-1963.jpg?width=1200"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "How to Retrain Your Bladder for Long Runs and Rides, According to Pelvic Floor Experts",
-   "link": "https://www.outsideonline.com/health/training-performance/how-to-retrain-bladder-long-runs-just-in-case-peeing/",
-   "date": "2026-12-05T10:14:07.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/peeing-outdoors-1.jpg?width=1200"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "I’ve Run 300 Miles in the La Sportiva Trail Gloves—and They Still Look Brand New",
-   "link": "https://www.outsideonline.com/outdoor-gear/run/la-sportiva-trail-gloves/",
-   "date": "2026-12-05T10:06:15.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/La-Sportiva-Trail-Gloves-Feature.jpg?width=1200"
-  },
-  {
-   "source": "Outside",
-   "kind": "news",
-   "title": "Mount Baldy’s Hiking Trails Are Closed for the Winter Following Years of Deadly Accidents",
-   "link": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/mount-baldy-winter-trail-closure/",
-   "date": "2026-12-04T22:09:20.000Z",
-   "image": "https://cdn.outsideonline.com/wp-content/uploads/2026/12/GettyImages-564190695.jpg?width=1200"
   },
   {
    "source": "HiConsumption",
@@ -234,20 +386,12 @@
    "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Prometheus-Design-Werx-x-Chris-Reeve-Umnumzaan-Drop-Point-0-Hero-v2-900x600.jpg"
   },
   {
-   "source": "HiConsumption",
-   "kind": "shop",
-   "title": "CIGA design Gilded a Ming Emperor’s Three Goats Beneath Its First Regulator Tourbillon",
-   "link": "https://hiconsumption.com/watches/ciga-design-year-of-the-goat/",
-   "date": "2026-12-04T21:11:15.000Z",
-   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/CIGA-Design-Year-Of-The-Goat-Regulator-Tourbillon-0-Hero-900x600.jpg"
-  },
-  {
    "source": "GearJunkie",
    "kind": "shop",
    "title": "Loowit Lift G1 Hitch-Mounted Motorcycle Lift: Hauling Dirt Bikes, Almost Perfected",
    "link": "https://gearjunkie.com/motors/loowit-lift-g1-hitch-mounted-motorcycle-lift-review",
    "date": "2026-12-04T21:01:10.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/The-Loowit-Lift-Electro-Hydraulic-Motorcycle-Hitch-Carrier.jpg?w=700&#038;ssl=1"
+   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/Camper-access-with-no-unloading.jpg?w=700&#038;ssl=1"
   },
   {
    "source": "GearJunkie",
@@ -258,14 +402,6 @@
    "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/12/dune-shoes.webp?w=700&#038;ssl=1"
   },
   {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "Forced to Choose: Will Double-Booked Trade Shows Splinter Outdoor Industry, Or Bring Unity?",
-   "link": "https://gearjunkie.com/outdoor/outdoor-retailer-switchback-dates-denver",
-   "date": "2026-12-04T18:41:07.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2024/06/OR-sign.jpg?w=700&#038;ssl=1"
-  },
-  {
    "source": "Cool Material",
    "kind": "shop",
    "title": "JURA’s New Coffee Machine Is Overqualified for Your Countertop",
@@ -274,92 +410,12 @@
    "image": ""
   },
   {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "The Luxury Lover’s Guide to Puerto Vallarta",
-   "link": "https://coolmaterial.com/partner/luxury-guide-puerto-vallarta/",
-   "date": "2026-12-04T04:58:19.000Z",
-   "image": ""
-  },
-  {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "The Best Backpacking Tents of 2026",
-   "link": "https://gearjunkie.com/outdoor/backpacking/best-backpacking-tents",
-   "date": "2026-12-04T00:56:24.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2022/11/DSC06461-e1669075092306.jpeg?w=700&#038;ssl=1"
-  },
-  {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "The Best Backpacking Backpacks of 2026",
-   "link": "https://gearjunkie.com/packs/best-backpacking-backpack",
-   "date": "2026-12-04T00:48:20.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2022/05/DSC1896-1.jpg?w=700&#038;ssl=1"
-  },
-  {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "The Best Portable Power Stations of 2026",
-   "link": "https://gearjunkie.com/technology/best-portable-power-stations",
-   "date": "2026-12-04T00:40:30.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2024/05/IMG_5892.jpg?w=700&#038;ssl=1"
-  },
-  {
-   "source": "HiConsumption",
-   "kind": "shop",
-   "title": "Oakley Let Action Bronson Loose on the Eye Jacket Redux for His First Baklava Collection",
-   "link": "https://hiconsumption.com/style/baklava-oakley-everything-in-between-eye-jacket-redux/",
-   "date": "2026-12-04T00:34:16.000Z",
-   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Baklava-x-Oakley-Collection-0-Hero-900x600.jpg"
-  },
-  {
-   "source": "HiConsumption",
-   "kind": "shop",
-   "title": "Longines Carved Its Ski Edition Conquest Chrono Out of Titanium for the First Time",
-   "link": "https://hiconsumption.com/watches/longines-conquest-chrono-ski-edition-2027/",
-   "date": "2026-12-03T23:42:32.000Z",
-   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Longines-Conquest-Chrono-Ski-Edition-2027-0-Hero-v2-900x600.jpg"
-  },
-  {
-   "source": "HiConsumption",
-   "kind": "shop",
-   "title": "Vivobarefoot Built a Dune Desert Boot Fit for Walking Arrakis",
-   "link": "https://hiconsumption.com/style/vivobarefoot-dune-part-three-desert-esc-ii-boot/",
-   "date": "2026-12-03T23:30:09.000Z",
-   "image": "https://cdn.hiconsumption.com/wp-content/uploads/2026/12/Vivobarefoot-x-Dune-Desert-ESC-II-Boot-0-Hero-900x600.jpg"
-  },
-  {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "7 Things I’d Steal From Oprah’s Gear Closet",
-   "link": "https://gearjunkie.com/apparel/7-things-id-steal-from-oprahs-gear-closet",
-   "date": "2026-12-03T23:13:19.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/10/the-north-face-summit-nuptse.jpg?w=700&#038;ssl=1"
-  },
-  {
-   "source": "GearJunkie",
-   "kind": "shop",
-   "title": "How INIU’s Power Banks Keep Electronics Running Through Rain, Cold, Errant Drops, and Days Off-Grid",
-   "link": "https://gearjunkie.com/technology/portable-power/iniu-power-banks",
-   "date": "2026-12-03T22:36:34.000Z",
-   "image": "https://i0.wp.com/s3.amazonaws.com/images.gearjunkie.com/uploads/2026/11/Rugged-20000-01-copy-1.jpg?w=700&#038;ssl=1"
-  },
-  {
    "source": "Werd",
    "kind": "shop",
    "title": "6 Best Leather Gloves for Men",
    "link": "https://www.werd.com/best-leather-gloves-for-men/",
    "date": "2026-12-03T18:33:59.000Z",
    "image": "https://www.werd.com/wp-content/uploads/2022/12/Sullivan-Deerskin-Roper-Lined-Glove.jpg"
-  },
-  {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "Stashing 100 Cigars Just Got Easier (and More Handsome)",
-   "link": "https://coolmaterial.com/feature/boveda-100-cigar-humidor/",
-   "date": "2026-12-03T18:29:50.000Z",
-   "image": ""
   },
   {
    "source": "Werd",
@@ -402,28 +458,12 @@
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3LJt6YGszxK18RcRFYXuWW/0356f6ee9c529d53678c2178375eb10e/pruzan-feature-apparel-try-on-lifestyle.jpg?w=600"
   },
   {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "Ya (Well-Dressed) Filthy Animal",
-   "link": "https://coolmaterial.com/feature/percival-home-alone-menswear-collection/",
-   "date": "2026-12-03T13:45:57.000Z",
-   "image": ""
-  },
-  {
    "source": "Carryology",
    "kind": "shop",
    "title": "Scouted: November 2026’s Most Interesting Carry",
    "link": "https://www.carryology.com/liking/scouted-november-2026s-most-interesting-carry/",
    "date": "2026-12-02T12:18:52.000Z",
    "image": "https://www.carryology.com/wp-content/uploads/2026/11/Peak-Design-Wireless-Kickstand-Travel-Battery.jpg"
-  },
-  {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "If You Always Get Stuck Planning the Golf Trip, You Need to Know About Birdie Houses",
-   "link": "https://coolmaterial.com/lifestyle/golf/birdie-houses-golf-vacation-rentals/",
-   "date": "2026-12-01T16:59:54.000Z",
-   "image": ""
   },
   {
    "source": "Field Mag",
@@ -434,36 +474,12 @@
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2K0qHW10ExDDwFvtgjcXhp/7720128e89a17d1f1c972a7c6800da65/hoka-x-66-north-collab-glacier-blue.jpg?w=600"
   },
   {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "In Defense of Practical Footwear: How to Shop Skechers’ Holiday Sale",
-   "link": "https://coolmaterial.com/what-were-buying/skechers-black-friday-sale-2026/",
-   "date": "2026-11-30T18:50:50.000Z",
-   "image": ""
-  },
-  {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "One Last Chance to Buy the Good Stuff for Less",
-   "link": "https://coolmaterial.com/feature/cyber-monday-deals-2026/",
-   "date": "2026-11-30T18:27:33.000Z",
-   "image": ""
-  },
-  {
    "source": "Field Mag",
    "kind": "shop",
    "title": "13 Gift Ideas for Winter Hikers Logging Miles through Cold, Wind, and Snow",
    "link": "https://www.fieldmag.com/articles/winter-hiking-gift-ideas",
    "date": "2026-11-30T18:11:00.000Z",
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2f1Pd7FSxg311qdGfTNLCo/362f73797f479e237d4dbcc08f99443b/winter-hiking-gifts-hero.jpg?w=600"
-  },
-  {
-   "source": "Cool Material",
-   "kind": "shop",
-   "title": "The Right Watch for the Right Person",
-   "link": "https://coolmaterial.com/partner/bulova-watches-gift-guide-2026/",
-   "date": "2026-11-30T18:05:53.000Z",
-   "image": ""
   },
   {
    "source": "Carryology",
@@ -546,14 +562,6 @@
    "image": "http://images.ctfassets.net/r7p9m4b1iqbp/2kAAEmP4DP5xyxNuFphgH4/0188ff88644f8ea5109646ce61aa7393/HMG-Crosspeak-2-Tent-Review-FM3.jpg?w=600"
   },
   {
-   "source": "Field Mag",
-   "kind": "shop",
-   "title": "The Best Shorts for Year Round Runners, Tested and Reviewed",
-   "link": "https://www.fieldmag.com/articles/best-running-shorts-guide",
-   "date": "2026-11-17T12:00:00.000Z",
-   "image": "http://images.ctfassets.net/r7p9m4b1iqbp/3TuctiTiT1yYYAX3zoHSVp/7c923a0a859e22f093d9d6169ada3060/tanner-bowden-running-shorts-group-detail-vert.jpg?w=600"
-  },
-  {
    "source": "Carryology",
    "kind": "shop",
    "title": "Born to Carry &#124; What’s a Load Path?",
@@ -568,14 +576,6 @@
    "link": "https://www.carryology.com/insights/born-to-carry-the-biology-of-carrying/",
    "date": "2026-11-04T09:18:49.000Z",
    "image": "https://www.carryology.com/wp-content/uploads/2026/11/evolution-of-man-backpacks.png"
-  },
-  {
-   "source": "Carryology",
-   "kind": "shop",
-   "title": "Scouted: October 2026’s Most Interesting Carry",
-   "link": "https://www.carryology.com/liking/scouted-october-2026s-most-interesting-carry/",
-   "date": "2026-11-02T03:25:27.000Z",
-   "image": "https://www.carryology.com/wp-content/uploads/2026/10/Mission-Workshop-X-LandSpeeder-Sanction-LS.jpg"
   }
  ],
  "failed": []
